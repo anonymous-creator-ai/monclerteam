@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Team Moncler! — Roblox Hub</title>
-  <meta name="description" content="Team Moncler! community page on Roblox. Private access hub with group details." />
+  <title>Team Moncler! — Community Hub</title>
+  <meta name="description" content="Team Moncler! public Roblox group hub with multi-language support." />
   <meta name="theme-color" content="#040916" />
 
-  <meta property="og:title" content="Team Moncler! — Roblox Hub" />
-  <meta property="og:description" content="Team Moncler! community page on Roblox. Private access hub with group details." />
+  <meta property="og:title" content="Team Moncler! — Community Hub" />
+  <meta property="og:description" content="Team Moncler! public Roblox group hub with multi-language support." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://i.imgur.com/GVR9qs9.png" />
 
@@ -38,8 +38,8 @@
       font-family: 'Poppins', system-ui, -apple-system, sans-serif;
       color: var(--text);
       background:
-        radial-gradient(circle at 18% 12%, rgba(37, 99, 235, 0.28), transparent 42%),
-        radial-gradient(circle at 85% 88%, rgba(56, 189, 248, 0.16), transparent 45%),
+        radial-gradient(circle at 18% 12%, rgba(37, 99, 235, 0.3), transparent 44%),
+        radial-gradient(circle at 85% 88%, rgba(56, 189, 248, 0.18), transparent 46%),
         var(--bg);
       min-height: 100vh;
       display: flex;
@@ -47,44 +47,77 @@
       justify-content: center;
       padding: 24px 16px;
       overflow-x: hidden;
+      position: relative;
+    }
+
+    .particles {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--accent-2);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
+      animation: rise linear infinite;
+    }
+
+    @keyframes rise {
+      0%   { transform: translateY(0) scale(0.7); opacity: 0; }
+      15%  { opacity: 0.65; }
+      85%  { opacity: 0.4; }
+      100% { transform: translateY(-108vh) scale(1.1); opacity: 0; }
     }
 
     .card {
       position: relative;
+      z-index: 1;
       width: 100%;
-      max-width: 440px;
+      max-width: 450px;
       border-radius: 24px;
-      padding: 28px 26px 24px;
+      padding: 24px 26px 22px;
       background:
-        radial-gradient(320px circle at var(--mx) var(--my), rgba(56, 189, 248, 0.14), transparent 62%),
-        linear-gradient(170deg, rgba(16, 28, 56, 0.92), rgba(7, 13, 28, 0.95));
+        radial-gradient(340px circle at var(--mx) var(--my), rgba(56, 189, 248, 0.15), transparent 62%),
+        linear-gradient(170deg, rgba(16, 28, 56, 0.92), rgba(7, 13, 28, 0.96));
       border: 1px solid var(--border);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.58), 0 0 48px rgba(37, 99, 235, 0.18);
       text-align: center;
     }
 
-    .topbar {
+    .brand-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 22px;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
-    .badge-hub {
+    .brand-logo {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: #cfe4ff;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #ffffff;
     }
 
-    .badge-hub i { color: var(--accent-2); }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      color: #fff;
+      font-size: 0.78rem;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
+    }
 
     .btn-ghost {
       display: inline-flex;
@@ -105,17 +138,60 @@
     .btn-ghost:hover {
       color: #fff;
       border-color: rgba(56, 189, 248, 0.45);
-      background: rgba(37, 99, 235, 0.2);
+      background: rgba(37, 99, 235, 0.22);
+    }
+
+    .lang-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 4px;
+      margin-bottom: 20px;
+    }
+    .lang-bar::-webkit-scrollbar { display: none; }
+
+    .lang-btn {
+      flex: 0 0 auto;
+      padding: 5px 9px;
+      border-radius: 9px;
+      border: 1px solid rgba(110, 165, 255, 0.16);
+      background: rgba(10, 20, 44, 0.75);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.69rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .lang-btn:hover {
+      color: #fff;
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    .lang-btn.active {
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
     }
 
     .avatar-wrap {
       width: 96px;
       height: 96px;
-      margin: 0 auto 18px;
+      margin: 0 auto 16px;
       border-radius: 22px;
       padding: 2px;
       background: linear-gradient(135deg, var(--accent-2), var(--accent-1));
       box-shadow: 0 12px 28px rgba(37, 99, 235, 0.35);
+      animation: bob 4.2s ease-in-out infinite;
+    }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-4px); }
     }
 
     .avatar-box {
@@ -144,7 +220,7 @@
     }
 
     h1 {
-      font-size: 1.85rem;
+      font-size: 1.9rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: #ffffff;
@@ -155,22 +231,22 @@
       font-size: 0.9rem;
       font-weight: 300;
       color: var(--muted);
-      max-width: 34ch;
-      margin: 0 auto 22px;
+      max-width: 36ch;
+      margin: 0 auto 20px;
     }
 
     .meta {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .meta-item {
       padding: 11px 8px;
       border-radius: 14px;
       background: var(--surface-2);
-      border: 1px solid rgba(110, 165, 255, 0.14);
+      border: 1px solid rgba(110, 165, 255, 0.15);
     }
 
     .meta-val {
@@ -186,6 +262,8 @@
     }
 
     .cta {
+      position: relative;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -207,6 +285,24 @@
       filter: brightness(1.06);
     }
 
+    .cta::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.34), transparent);
+      transform: skewX(-20deg);
+      animation: shine 3.8s ease-in-out infinite;
+    }
+
+    @keyframes shine {
+      0%   { left: -120%; }
+      55%  { left: 160%; }
+      100% { left: 160%; }
+    }
+
     .secondary-row {
       margin-top: 12px;
     }
@@ -216,16 +312,16 @@
       margin-top: 14px;
       padding: 12px 14px;
       border-radius: 14px;
-      background: rgba(6, 12, 26, 0.72);
+      background: rgba(6, 12, 26, 0.75);
       border: 1px solid rgba(110, 165, 255, 0.16);
-      text-align: left;
+      text-align: start;
       font-size: 0.79rem;
       color: var(--muted);
     }
 
     .panel.open { display: block; }
     .panel ul { list-style: none; display: grid; gap: 6px; }
-    .panel i { color: var(--accent-2); margin-right: 6px; width: 14px; text-align: center; }
+    .panel i { color: var(--accent-2); margin-inline-end: 7px; width: 14px; text-align: center; }
 
     .note {
       margin-top: 16px;
@@ -233,7 +329,7 @@
       border-radius: 14px;
       background: rgba(245, 158, 11, 0.08);
       border: 1px solid rgba(245, 158, 11, 0.24);
-      text-align: left;
+      text-align: start;
       font-size: 0.78rem;
       color: #dce6f7;
     }
@@ -268,6 +364,7 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 20;
     }
 
     .toast.show {
@@ -276,7 +373,7 @@
     }
 
     @media (max-width: 420px) {
-      .card { padding: 24px 18px 20px; }
+      .card { padding: 22px 18px 20px; }
       .meta { grid-template-columns: 1fr; }
       .meta-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; }
       .meta-lbl { margin-top: 0; }
@@ -284,13 +381,31 @@
   </style>
 </head>
 <body>
+  <div class="particles" id="particles" aria-hidden="true"></div>
+
   <main class="card" id="card">
-    <div class="topbar">
-      <span class="badge-hub"><i class="fa-solid fa-layer-group" aria-hidden="true"></i>Community Hub</span>
+    <div class="brand-bar">
+      <div class="brand-logo">
+        <span class="brand-mark"><i class="fa-solid fa-cubes" aria-hidden="true"></i></span>
+        <span>Community Hub</span>
+      </div>
       <button type="button" class="btn-ghost" id="copyIdBtn">
         <i class="fa-regular fa-copy" aria-hidden="true"></i>
         <span>1950470310</span>
       </button>
+    </div>
+
+    <div class="lang-bar" id="langBar" aria-label="Language selector">
+      <button type="button" class="lang-btn active" data-lang="en">EN</button>
+      <button type="button" class="lang-btn" data-lang="en-us">US</button>
+      <button type="button" class="lang-btn" data-lang="ru">RU</button>
+      <button type="button" class="lang-btn" data-lang="uk">UK</button>
+      <button type="button" class="lang-btn" data-lang="pl">PL</button>
+      <button type="button" class="lang-btn" data-lang="es">ES</button>
+      <button type="button" class="lang-btn" data-lang="fr">FR</button>
+      <button type="button" class="lang-btn" data-lang="de">DE</button>
+      <button type="button" class="lang-btn" data-lang="pt">PT</button>
+      <button type="button" class="lang-btn" data-lang="ar">AR</button>
     </div>
 
     <div class="avatar-wrap">
@@ -306,20 +421,20 @@
     </div>
 
     <h1>Team Moncler!</h1>
-    <p class="lead">Private community access card for announcements, drops, and member updates.</p>
+    <p class="lead" id="lead">Public group card for announcements, drops, and community updates.</p>
 
     <div class="meta">
       <div class="meta-item">
-        <div class="meta-val">Private</div>
-        <div class="meta-lbl">Access</div>
+        <div class="meta-val" id="accessVal">Public</div>
+        <div class="meta-lbl" id="accessLbl">Access</div>
       </div>
       <div class="meta-item">
         <div class="meta-val">Roblox</div>
-        <div class="meta-lbl">Platform</div>
+        <div class="meta-lbl" id="platformLbl">Platform</div>
       </div>
       <div class="meta-item">
         <div class="meta-val">1950470310</div>
-        <div class="meta-lbl">Group ID</div>
+        <div class="meta-lbl" id="idLbl">Group ID</div>
       </div>
     </div>
 
@@ -330,29 +445,29 @@
       rel="noopener noreferrer"
     >
       <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-      Open Group
+      <span id="ctaText">Open Group</span>
     </a>
 
     <div class="secondary-row">
       <button type="button" class="btn-ghost" id="toggleInfo" aria-expanded="false" aria-controls="infoPanel">
         <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
-        <span>Access info</span>
+        <span id="infoBtnText">Access info</span>
       </button>
     </div>
 
     <div class="panel" id="infoPanel">
       <ul>
-        <li><i class="fa-solid fa-lock"></i>Private access — only opens when you click the button.</li>
-        <li><i class="fa-solid fa-mobile-screen"></i>Best in Chrome, Safari, or the Roblox app.</li>
+        <li><i class="fa-solid fa-globe"></i><span id="info1">Public access — opens only when you click the button.</span></li>
+        <li><i class="fa-solid fa-mobile-screen"></i><span id="info2">Best in Chrome, Safari, or the Roblox app.</span></li>
       </ul>
     </div>
 
     <div class="note">
-      <strong><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Connection tip</strong>
-      Turn off VPN, proxy, or iCloud Private Relay before opening the group, and avoid restricted in-app browsers.
+      <strong><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span id="noteTitle">Connection tip</span></strong>
+      <span id="noteBody">Turn off VPN, proxy, or iCloud Private Relay before opening the group, and avoid restricted in-app browsers.</span>
     </div>
 
-    <footer class="footer">Team Moncler! Community</footer>
+    <footer class="footer" id="footer">Community Hub Copyright &reg; 2026</footer>
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
@@ -360,6 +475,137 @@
   <script>
     (function () {
       var groupId = "1950470310";
+      var translations = {
+        en: {
+          dir: "ltr",
+          lead: "Public group card for announcements, drops, and community updates.",
+          accessVal: "Public", accessLbl: "Access", platformLbl: "Platform", idLbl: "Group ID",
+          cta: "Open Group", infoBtn: "Access info",
+          info1: "Public access — opens only when you click the button.",
+          info2: "Best in Chrome, Safari, or the Roblox app.",
+          noteTitle: "Connection tip",
+          noteBody: "Turn off VPN, proxy, or iCloud Private Relay before opening the group, and avoid restricted in-app browsers.",
+          footer: "Community Hub Copyright \u00AE 2026", copied: "ID 1950470310 copied"
+        },
+        "en-us": {
+          dir: "ltr",
+          lead: "Public US community hub for announcements, drops, and group updates.",
+          accessVal: "Public", accessLbl: "Access", platformLbl: "Platform", idLbl: "Group ID",
+          cta: "Join Group", infoBtn: "Access info",
+          info1: "Public access — opens only when you click the button.",
+          info2: "Best in Chrome, Safari, or the Roblox app.",
+          noteTitle: "Connection tip",
+          noteBody: "Turn off VPN, proxy, or iCloud Private Relay before opening, and avoid in-app browsers.",
+          footer: "Community Hub Copyright \u00AE 2026", copied: "ID 1950470310 copied"
+        },
+        ru: {
+          dir: "ltr",
+          lead: "Публичная страница группы с анонсами, дропами и новостями сообщества.",
+          accessVal: "Открытый", accessLbl: "Доступ", platformLbl: "Платформа", idLbl: "ID группы",
+          cta: "Открыть группу", infoBtn: "Инфо о доступе",
+          info1: "Открытый доступ — переход только по нажатию кнопки.",
+          info2: "Лучше открывать в Chrome, Safari или приложении Roblox.",
+          noteTitle: "Совет по сети",
+          noteBody: "Отключите VPN, прокси или iCloud Private Relay перед входом и не используйте встроенные браузеры.",
+          footer: "Community Hub Copyright \u00AE 2026", copied: "ID 1950470310 скопирован"
+        },
+        uk: {
+          dir: "ltr",
+          lead: "Публічна картка групи з анонсами, дропами та оновленнями спільноти.",
+          accessVal: "Відкритий", accessLbl: "Доступ", platformLbl: "Платформа", idLbl: "ID групи",
+          cta: "Відкрити групу", infoBtn: "Інфо про доступ",
+          info1: "Відкритий доступ — перехід лише після натискання кнопки.",
+          info2: "Найкраще працює в Chrome, Safari або застосунку Roblox.",
+          noteTitle: "Порада щодо з'єднання",
+          noteBody: "Вимкніть VPN, проксі або iCloud Private Relay перед входом та уникайте вбудованих браузерів.",
+          footer: "Community Hub Copyright \u00AE 2026", copied: "ID 1950470310 скопійовано"
+        },
+        pl: {
+          dir: "ltr",
+          lead: "Publiczna wizytówka grupy z ogłoszeniami, dropami i aktualnościami.",
+          accessVal: "Publiczny", accessLbl: "Dostęp", platformLbl: "Platforma", idLbl: "ID grupy",
+          cta: "Otwórz grupę", infoBtn: "Info o dostępie",
+          info1: "Dostęp publiczny — strona otwiera się dopiero po kliknięciu przycisku.",
+          info2: "Najlepiej działa w Chrome, Safari lub aplikacji Roblox.",
+          noteTitle: "Wskazówka połączenia",
+          noteBody: "Wyłącz VPN, proxy lub iCloud Private Relay przed wejściem i unikaj wbudowanych przeglądarek.",
+          footer: "Community Hub Copyright \u00AE 2026", copied: "Skopiowano ID 1950470310"
+        },
+        es: {
+          dir: "ltr",
+          lead: "Tarjeta pública del grupo con anuncios, lanzamientos y novedades.",
+          accessVal: "Público", accessLbl: "Acceso", platformLbl: "Plataforma", idLbl: "ID del grupo",
+          cta: "Abrir grupo", infoBtn: "Info de acceso",
+          info1: "Acceso público — se abre solo al pulsar el botón.",
+          info2: "Mejor en Chrome, Safari o la app de Roblox.",
+          noteTitle: "Consejo de conexión",
+          noteBody: "Desactiva VPN, proxy o iCloud Private Relay antes de entrar y evita navegadores integrados.",
+          footer: "Community Hub Copyright \u00AE 2026", copied: "ID 1950470310 copiado"
+        },
+        fr: {
+          dir: "ltr",
+          lead: "Fiche publique du groupe pour les annonces, drops et actualités.",
+          accessVal: "Public", accessLbl: "Accès", platformLbl: "Plateforme", idLbl: "ID groupe",
+          cta: "Ouvrir le groupe", infoBtn: "Infos d'accès",
+          info1: "Accès public — ouverture uniquement au clic sur le bouton.",
+          info2: "Idéal sur Chrome, Safari ou l'app Roblox.",
+          noteTitle: "Conseil connexion",
+          noteBody: "Désactivez VPN, proxy ou iCloud Private Relay avant d'ouvrir et évitez les navigateurs intégrés.",
+          footer: "Community Hub Copyright \u00AE 2026", copied: "ID 1950470310 copié"
+        },
+        de: {
+          dir: "ltr",
+          lead: "Öffentliche Gruppenkarte für Ankündigungen, Drops und Updates.",
+          accessVal: "Öffentlich", accessLbl: "Zugriff", platformLbl: "Plattform", idLbl: "Gruppen-ID",
+          cta: "Gruppe öffnen", infoBtn: "Zugriffsinfo",
+          info1: "Öffentlicher Zugriff — öffnet sich nur nach Klick auf den Button.",
+          info2: "Am besten in Chrome, Safari oder der Roblox-App.",
+          noteTitle: "Verbindungshinweis",
+          noteBody: "VPN, Proxy oder iCloud Private Relay vor dem Öffnen deaktivieren und In-App-Browser meiden.",
+          footer: "Community Hub Copyright \u00AE 2026", copied: "ID 1950470310 kopiert"
+        },
+        pt: {
+          dir: "ltr",
+          lead: "Cartão público do grupo com anúncios, drops e novidades.",
+          accessVal: "Público", accessLbl: "Acesso", platformLbl: "Plataforma", idLbl: "ID do grupo",
+          cta: "Abrir grupo", infoBtn: "Info de acesso",
+          info1: "Acesso público — abre apenas ao clicar no botão.",
+          info2: "Melhor no Chrome, Safari ou app do Roblox.",
+          noteTitle: "Dica de conexão",
+          noteBody: "Desative VPN, proxy ou iCloud Private Relay antes de abrir e evite navegadores internos.",
+          footer: "Community Hub Copyright \u00AE 2026", copied: "ID 1950470310 copiado"
+        },
+        ar: {
+          dir: "rtl",
+          lead: "بطاقة مجموعة عامة للإعلانات والإصدارات وتحديثات المجتمع.",
+          accessVal: "عام", accessLbl: "الوصول", platformLbl: "المنصة", idLbl: "معرّف المجموعة",
+          cta: "فتح المجموعة", infoBtn: "معلومات الوصول",
+          info1: "وصول عام — يُفتح فقط عند الضغط على الزر.",
+          info2: "الأفضل عبر Chrome أو Safari أو تطبيق Roblox.",
+          noteTitle: "ملاحظة الاتصال",
+          noteBody: "أوقف تشغيل VPN أو Proxy أو iCloud Private Relay قبل الفتح وتجنب المتصفحات الداخلية.",
+          footer: "Community Hub Copyright \u00AE 2026", copied: "تم نسخ المعرّف 1950470310"
+        }
+      };
+
+      var currentLang = "en";
+      var particlesEl = document.getElementById("particles");
+      if (particlesEl && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        for (var i = 0; i < 14; i++) {
+          var p = document.createElement("span");
+          p.className = "particle";
+          var size = 2 + Math.random() * 3.5;
+          var dur = 10 + Math.random() * 10;
+          p.style.width = size + "px";
+          p.style.height = size + "px";
+          p.style.left = Math.random() * 100 + "%";
+          p.style.bottom = "-12px";
+          p.style.animationDuration = dur + "s";
+          p.style.animationDelay = (-Math.random() * dur) + "s";
+          particlesEl.appendChild(p);
+        }
+      }
+
       var card = document.getElementById("card");
       if (card) {
         card.addEventListener("pointermove", function (e) {
@@ -368,6 +614,36 @@
           card.style.setProperty("--my", (e.clientY - rect.top) + "px");
         });
       }
+
+      function applyLang(lang) {
+        var t = translations[lang] || translations.en;
+        currentLang = lang;
+        document.documentElement.lang = lang === "en-us" ? "en-US" : lang;
+        document.documentElement.dir = t.dir;
+
+        document.getElementById("lead").textContent = t.lead;
+        document.getElementById("accessVal").textContent = t.accessVal;
+        document.getElementById("accessLbl").textContent = t.accessLbl;
+        document.getElementById("platformLbl").textContent = t.platformLbl;
+        document.getElementById("idLbl").textContent = t.idLbl;
+        document.getElementById("ctaText").textContent = t.cta;
+        document.getElementById("infoBtnText").textContent = t.infoBtn;
+        document.getElementById("info1").textContent = t.info1;
+        document.getElementById("info2").textContent = t.info2;
+        document.getElementById("noteTitle").textContent = t.noteTitle;
+        document.getElementById("noteBody").textContent = t.noteBody;
+        document.getElementById("footer").innerHTML = t.footer;
+
+        document.querySelectorAll(".lang-btn").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+        });
+      }
+
+      document.getElementById("langBar").addEventListener("click", function (e) {
+        var btn = e.target.closest(".lang-btn");
+        if (!btn) return;
+        applyLang(btn.getAttribute("data-lang"));
+      });
 
       var toggle = document.getElementById("toggleInfo");
       var panel = document.getElementById("infoPanel");
@@ -390,14 +666,15 @@
 
       if (copyBtn) {
         copyBtn.addEventListener("click", function () {
+          var msg = (translations[currentLang] || translations.en).copied;
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(groupId).then(function () {
-              notify("ID " + groupId + " copied");
+              notify(msg);
             }).catch(function () {
-              notify("ID: " + groupId);
+              notify(msg);
             });
           } else {
-            notify("ID: " + groupId);
+            notify(msg);
           }
         });
       }
