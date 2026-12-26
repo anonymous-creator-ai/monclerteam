@@ -141,41 +141,156 @@
       background: rgba(37, 99, 235, 0.22);
     }
 
-    .lang-bar {
+    /* Eleganckie wysuwane menu języków */
+    .lang-dropdown {
+      position: relative;
+      margin-bottom: 20px;
+      z-index: 10;
+    }
+
+    .lang-trigger {
+      width: 100%;
       display: flex;
       align-items: center;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      padding-bottom: 4px;
-      margin-bottom: 20px;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 13px;
+      border: 1px solid rgba(110, 165, 255, 0.22);
+      background: rgba(10, 20, 44, 0.78);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
     }
-    .lang-bar::-webkit-scrollbar { display: none; }
 
-    .lang-btn {
-      flex: 0 0 auto;
-      padding: 5px 9px;
+    .lang-trigger:hover,
+    .lang-dropdown.open .lang-trigger {
+      border-color: rgba(56, 189, 248, 0.5);
+      background: rgba(16, 30, 62, 0.92);
+      box-shadow: 0 0 18px rgba(37, 99, 235, 0.22);
+    }
+
+    .lang-trigger-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+    }
+
+    .lang-trigger-left i {
+      color: var(--accent-2);
+      font-size: 0.88rem;
+    }
+
+    .lang-trigger-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .lang-chevron {
+      font-size: 0.72rem;
+      color: var(--muted);
+      transition: transform 0.22s ease;
+    }
+
+    .lang-dropdown.open .lang-chevron {
+      transform: rotate(180deg);
+      color: var(--accent-2);
+    }
+
+    .lang-flag {
+      width: 20px;
+      height: 14px;
+      object-fit: cover;
+      border-radius: 3px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+      flex-shrink: 0;
+    }
+
+    .lang-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      max-height: 250px;
+      overflow-y: auto;
+      padding: 6px;
+      border-radius: 14px;
+      background: #0a142b;
+      border: 1px solid rgba(110, 165, 255, 0.28);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
+      list-style: none;
+      opacity: 0;
+      transform: translateY(-6px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .lang-dropdown.open .lang-menu {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .lang-menu::-webkit-scrollbar {
+      width: 6px;
+    }
+    .lang-menu::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .lang-menu::-webkit-scrollbar-thumb {
+      background: rgba(110, 165, 255, 0.28);
+      border-radius: 999px;
+    }
+
+    .lang-option {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 11px;
       border-radius: 9px;
-      border: 1px solid rgba(110, 165, 255, 0.16);
-      background: rgba(10, 20, 44, 0.75);
+      border: none;
+      background: transparent;
       color: var(--muted);
       font-family: inherit;
-      font-size: 0.69rem;
-      font-weight: 600;
+      font-size: 0.82rem;
+      font-weight: 500;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: background 0.15s ease, color 0.15s ease;
+      text-align: start;
     }
 
-    .lang-btn:hover {
-      color: #fff;
-      border-color: rgba(56, 189, 248, 0.4);
+    .lang-option-info {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    .lang-btn.active {
+    .lang-option:hover {
+      background: rgba(37, 99, 235, 0.22);
       color: #fff;
-      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
-      border-color: transparent;
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    }
+
+    .lang-option.active {
+      background: linear-gradient(105deg, rgba(37, 99, 235, 0.38), rgba(56, 189, 248, 0.25));
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .lang-option .check-icon {
+      font-size: 0.72rem;
+      color: var(--accent-2);
+      opacity: 0;
+    }
+
+    .lang-option.active .check-icon {
+      opacity: 1;
     }
 
     .avatar-wrap {
@@ -395,17 +510,20 @@
       </button>
     </div>
 
-    <div class="lang-bar" id="langBar" aria-label="Language selector">
-      <button type="button" class="lang-btn active" data-lang="en">EN</button>
-      <button type="button" class="lang-btn" data-lang="en-us">US</button>
-      <button type="button" class="lang-btn" data-lang="ru">RU</button>
-      <button type="button" class="lang-btn" data-lang="uk">UK</button>
-      <button type="button" class="lang-btn" data-lang="pl">PL</button>
-      <button type="button" class="lang-btn" data-lang="es">ES</button>
-      <button type="button" class="lang-btn" data-lang="fr">FR</button>
-      <button type="button" class="lang-btn" data-lang="de">DE</button>
-      <button type="button" class="lang-btn" data-lang="pt">PT</button>
-      <button type="button" class="lang-btn" data-lang="ar">AR</button>
+    <!-- Wysuwane menu wyboru języka -->
+    <div class="lang-dropdown" id="langDropdown">
+      <button type="button" class="lang-trigger" id="langTrigger" aria-expanded="false" aria-haspopup="listbox">
+        <span class="lang-trigger-left">
+          <i class="fa-solid fa-globe" aria-hidden="true"></i>
+          <span id="langLabel">Language</span>
+        </span>
+        <span class="lang-trigger-right">
+          <img class="lang-flag" id="currentFlag" src="https://flagcdn.com/w40/gb.png" alt="EN" />
+          <span id="currentLangName">English (UK)</span>
+          <i class="fa-solid fa-chevron-down lang-chevron" aria-hidden="true"></i>
+        </span>
+      </button>
+      <ul class="lang-menu" id="langMenu" role="listbox" aria-label="Language selector"></ul>
     </div>
 
     <div class="avatar-wrap">
@@ -475,9 +593,22 @@
   <script>
     (function () {
       var groupId = "1950470310";
+      var languages = [
+        { code: "en", name: "English (UK)", flag: "gb" },
+        { code: "en-us", name: "English (US)", flag: "us" },
+        { code: "pl", name: "Polski", flag: "pl" },
+        { code: "ru", name: "Русский", flag: "ru" },
+        { code: "uk", name: "Українська", flag: "ua" },
+        { code: "es", name: "Español", flag: "es" },
+        { code: "fr", name: "Français", flag: "fr" },
+        { code: "de", name: "Deutsch", flag: "de" },
+        { code: "pt", name: "Português", flag: "pt" },
+        { code: "ar", name: "العربية", flag: "sa" }
+      ];
+
       var translations = {
         en: {
-          dir: "ltr",
+          dir: "ltr", langLabel: "Language",
           lead: "Public group card for announcements, drops, and community updates.",
           accessVal: "Public", accessLbl: "Access", platformLbl: "Platform", idLbl: "Group ID",
           cta: "Open Group", infoBtn: "Access info",
@@ -488,7 +619,7 @@
           footer: "Community Hub Copyright \u00AE 2026", copied: "ID 1950470310 copied"
         },
         "en-us": {
-          dir: "ltr",
+          dir: "ltr", langLabel: "Language",
           lead: "Public US community hub for announcements, drops, and group updates.",
           accessVal: "Public", accessLbl: "Access", platformLbl: "Platform", idLbl: "Group ID",
           cta: "Join Group", infoBtn: "Access info",
@@ -499,7 +630,7 @@
           footer: "Community Hub Copyright \u00AE 2026", copied: "ID 1950470310 copied"
         },
         ru: {
-          dir: "ltr",
+          dir: "ltr", langLabel: "Язык",
           lead: "Публичная страница группы с анонсами, дропами и новостями сообщества.",
           accessVal: "Открытый", accessLbl: "Доступ", platformLbl: "Платформа", idLbl: "ID группы",
           cta: "Открыть группу", infoBtn: "Инфо о доступе",
@@ -510,7 +641,7 @@
           footer: "Community Hub Copyright \u00AE 2026", copied: "ID 1950470310 скопирован"
         },
         uk: {
-          dir: "ltr",
+          dir: "ltr", langLabel: "Мова",
           lead: "Публічна картка групи з анонсами, дропами та оновленнями спільноти.",
           accessVal: "Відкритий", accessLbl: "Доступ", platformLbl: "Платформа", idLbl: "ID групи",
           cta: "Відкрити групу", infoBtn: "Інфо про доступ",
@@ -521,7 +652,7 @@
           footer: "Community Hub Copyright \u00AE 2026", copied: "ID 1950470310 скопійовано"
         },
         pl: {
-          dir: "ltr",
+          dir: "ltr", langLabel: "Język",
           lead: "Publiczna wizytówka grupy z ogłoszeniami, dropami i aktualnościami.",
           accessVal: "Publiczny", accessLbl: "Dostęp", platformLbl: "Platforma", idLbl: "ID grupy",
           cta: "Otwórz grupę", infoBtn: "Info o dostępie",
@@ -532,7 +663,7 @@
           footer: "Community Hub Copyright \u00AE 2026", copied: "Skopiowano ID 1950470310"
         },
         es: {
-          dir: "ltr",
+          dir: "ltr", langLabel: "Idioma",
           lead: "Tarjeta pública del grupo con anuncios, lanzamientos y novedades.",
           accessVal: "Público", accessLbl: "Acceso", platformLbl: "Plataforma", idLbl: "ID del grupo",
           cta: "Abrir grupo", infoBtn: "Info de acceso",
@@ -543,7 +674,7 @@
           footer: "Community Hub Copyright \u00AE 2026", copied: "ID 1950470310 copiado"
         },
         fr: {
-          dir: "ltr",
+          dir: "ltr", langLabel: "Langue",
           lead: "Fiche publique du groupe pour les annonces, drops et actualités.",
           accessVal: "Public", accessLbl: "Accès", platformLbl: "Plateforme", idLbl: "ID groupe",
           cta: "Ouvrir le groupe", infoBtn: "Infos d'accès",
@@ -554,7 +685,7 @@
           footer: "Community Hub Copyright \u00AE 2026", copied: "ID 1950470310 copié"
         },
         de: {
-          dir: "ltr",
+          dir: "ltr", langLabel: "Sprache",
           lead: "Öffentliche Gruppenkarte für Ankündigungen, Drops und Updates.",
           accessVal: "Öffentlich", accessLbl: "Zugriff", platformLbl: "Plattform", idLbl: "Gruppen-ID",
           cta: "Gruppe öffnen", infoBtn: "Zugriffsinfo",
@@ -565,7 +696,7 @@
           footer: "Community Hub Copyright \u00AE 2026", copied: "ID 1950470310 kopiert"
         },
         pt: {
-          dir: "ltr",
+          dir: "ltr", langLabel: "Idioma",
           lead: "Cartão público do grupo com anúncios, drops e novidades.",
           accessVal: "Público", accessLbl: "Acesso", platformLbl: "Plataforma", idLbl: "ID do grupo",
           cta: "Abrir grupo", infoBtn: "Info de acesso",
@@ -576,7 +707,7 @@
           footer: "Community Hub Copyright \u00AE 2026", copied: "ID 1950470310 copiado"
         },
         ar: {
-          dir: "rtl",
+          dir: "rtl", langLabel: "اللغة",
           lead: "بطاقة مجموعة عامة للإعلانات والإصدارات وتحديثات المجتمع.",
           accessVal: "عام", accessLbl: "الوصول", platformLbl: "المنصة", idLbl: "معرّف المجموعة",
           cta: "فتح المجموعة", infoBtn: "معلومات الوصول",
@@ -615,11 +746,61 @@
         });
       }
 
+      // Budowanie listy języków z flagami
+      var langDropdown = document.getElementById("langDropdown");
+      var langTrigger = document.getElementById("langTrigger");
+      var langMenu = document.getElementById("langMenu");
+
+      languages.forEach(function (item) {
+        var li = document.createElement("li");
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "lang-option" + (item.code === currentLang ? " active" : "");
+        btn.setAttribute("data-lang", item.code);
+        btn.setAttribute("role", "option");
+        btn.innerHTML =
+          '<span class="lang-option-info">' +
+            '<img class="lang-flag" src="https://flagcdn.com/w40/' + item.flag + '.png" alt="' + item.name + '" />' +
+            '<span>' + item.name + '</span>' +
+          '</span>' +
+          '<i class="fa-solid fa-check check-icon" aria-hidden="true"></i>';
+        li.appendChild(btn);
+        langMenu.appendChild(li);
+      });
+
+      function closeDropdown() {
+        langDropdown.classList.remove("open");
+        langTrigger.setAttribute("aria-expanded", "false");
+      }
+
+      langTrigger.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var isOpen = langDropdown.classList.toggle("open");
+        langTrigger.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      });
+
+      document.addEventListener("click", function (e) {
+        if (!langDropdown.contains(e.target)) {
+          closeDropdown();
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeDropdown();
+      });
+
       function applyLang(lang) {
         var t = translations[lang] || translations.en;
+        var meta = languages.find(function (l) { return l.code === lang; }) || languages[0];
         currentLang = lang;
+
         document.documentElement.lang = lang === "en-us" ? "en-US" : lang;
         document.documentElement.dir = t.dir;
+
+        document.getElementById("langLabel").textContent = t.langLabel;
+        document.getElementById("currentFlag").src = "https://flagcdn.com/w40/" + meta.flag + ".png";
+        document.getElementById("currentFlag").alt = meta.name;
+        document.getElementById("currentLangName").textContent = meta.name;
 
         document.getElementById("lead").textContent = t.lead;
         document.getElementById("accessVal").textContent = t.accessVal;
@@ -634,15 +815,16 @@
         document.getElementById("noteBody").textContent = t.noteBody;
         document.getElementById("footer").innerHTML = t.footer;
 
-        document.querySelectorAll(".lang-btn").forEach(function (btn) {
+        document.querySelectorAll(".lang-option").forEach(function (btn) {
           btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
         });
       }
 
-      document.getElementById("langBar").addEventListener("click", function (e) {
-        var btn = e.target.closest(".lang-btn");
+      langMenu.addEventListener("click", function (e) {
+        var btn = e.target.closest(".lang-option");
         if (!btn) return;
         applyLang(btn.getAttribute("data-lang"));
+        closeDropdown();
       });
 
       var toggle = document.getElementById("toggleInfo");
