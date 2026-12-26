@@ -3,271 +3,614 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Team Moncler — Official Roblox Community</title>
-  <meta name="description" content="Official Roblox community hub for Team Moncler. Join the group to stay updated on announcements, events, and releases." />
+  <title>Team Moncler — Roblox Group</title>
+  <meta name="description" content="Team Moncler Roblox group hub. Open the community page to view announcements and join." />
+  <meta name="theme-color" content="#030918" />
+
+  <!-- Social preview -->
+  <meta property="og:title" content="Team Moncler — Roblox Group" />
+  <meta property="og:description" content="Team Moncler Roblox group hub. Open the community page to view announcements and join." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://i.imgur.com/GVR9qs9.png" />
+
+  <!-- Google Fonts: Poppins -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
   <style>
     :root {
-      --bg: #0f1115;
-      --surface: #181b20;
-      --surface-alt: #20242b;
-      --border: rgba(255, 255, 255, 0.08);
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #ffffff;
-      --accent-text: #0f1115;
-      --badge-bg: rgba(255, 255, 255, 0.06);
-      --notice-bg: rgba(245, 158, 11, 0.08);
-      --notice-border: rgba(245, 158, 11, 0.24);
-      --notice-text: #fcd34d;
+      --navy: #030918;
+      --navy-2: #061230;
+      --sapphire: #1546d6;
+      --sapphire-light: #2f6bff;
+      --cyan: #22d3ee;
+      --cyan-bright: #38e1ff;
+      --text: #eaf2ff;
+      --text-dim: #9fb3d9;
+      --card-border: rgba(80, 150, 255, 0.28);
+      --glow: rgba(47, 107, 255, 0.48);
+      --mx: 50%;
+      --my: 25%;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { min-height: 100%; }
 
     body {
-      min-height: 100vh;
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.06), transparent 55%),
-        linear-gradient(180deg, #12151b 0%, #0d0f13 100%);
+      font-family: 'Poppins', system-ui, -apple-system, sans-serif;
       color: var(--text);
+      background: var(--navy);
+      min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 24px 16px;
-      line-height: 1.5;
+      overflow-x: hidden;
+      position: relative;
     }
 
+    /* ===== Animated gradient backdrop ===== */
+    .bg-gradient {
+      position: fixed;
+      inset: -20%;
+      z-index: -3;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(21, 70, 214, 0.5), transparent 45%),
+        radial-gradient(circle at 80% 30%, rgba(34, 211, 238, 0.24), transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(47, 107, 255, 0.35), transparent 48%),
+        linear-gradient(135deg, #020617 0%, #061230 45%, #020a1f 100%);
+      background-size: 200% 200%;
+      animation: gradientShift 18s ease-in-out infinite;
+    }
+
+    @keyframes gradientShift {
+      0%   { background-position: 0% 0%, 100% 0%, 50% 100%, 0% 0%; }
+      50%  { background-position: 100% 50%, 0% 50%, 30% 60%, 100% 100%; }
+      100% { background-position: 0% 0%, 100% 0%, 50% 100%, 0% 0%; }
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image:
+        linear-gradient(rgba(90, 150, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(90, 150, 255, 0.05) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: radial-gradient(circle at 50% 45%, black 20%, transparent 75%);
+      -webkit-mask-image: radial-gradient(circle at 50% 45%, black 20%, transparent 75%);
+    }
+
+    .orbs { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.55;
+      animation: float 14s ease-in-out infinite;
+    }
+    .orb.o1 { width: 340px; height: 340px; top: -80px; left: -60px;
+      background: radial-gradient(circle, var(--sapphire), transparent 70%); }
+    .orb.o2 { width: 300px; height: 300px; bottom: -90px; right: -40px;
+      background: radial-gradient(circle, var(--cyan), transparent 70%); animation-delay: -4s; }
+    .orb.o3 { width: 240px; height: 240px; top: 55%; left: 8%;
+      background: radial-gradient(circle, var(--sapphire-light), transparent 70%); animation-delay: -8s; }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33%      { transform: translate(40px, -30px) scale(1.08); }
+      66%      { transform: translate(-30px, 25px) scale(0.95); }
+    }
+
+    .particles { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+    .particle {
+      position: absolute;
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: var(--cyan-bright);
+      box-shadow: 0 0 8px var(--cyan-bright);
+      opacity: 0;
+      animation: rise linear infinite;
+    }
+    @keyframes rise {
+      0%   { transform: translateY(0) scale(0.6); opacity: 0; }
+      10%  { opacity: 0.7; }
+      90%  { opacity: 0.45; }
+      100% { transform: translateY(-110vh) scale(1.1); opacity: 0; }
+    }
+
+    /* ===== Glass card with interactive spotlight ===== */
     .card {
-      width: 100%;
-      max-width: 440px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 32px 28px 26px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      position: relative;
+      width: min(480px, 100%);
+      padding: 36px 32px 26px;
+      border-radius: 26px;
+      background:
+        radial-gradient(360px circle at var(--mx) var(--my), rgba(56, 225, 255, 0.14), transparent 60%),
+        linear-gradient(160deg, rgba(14, 28, 64, 0.78), rgba(6, 15, 38, 0.68));
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      border: 1px solid var(--card-border);
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+        0 30px 80px rgba(2, 8, 25, 0.75),
+        0 0 70px var(--glow);
       text-align: center;
+      animation: cardIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    .avatar-wrap {
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(28px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #cfe0ff;
+      background: rgba(10, 22, 52, 0.65);
+      border: 1px solid rgba(80, 150, 255, 0.2);
+    }
+    .dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--cyan-bright);
+      box-shadow: 0 0 10px var(--cyan-bright);
+    }
+
+    .ghost-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(80, 150, 255, 0.22);
+      background: rgba(10, 22, 52, 0.45);
+      color: var(--text-dim);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s, background 0.2s;
+    }
+    .ghost-btn:hover {
+      color: #fff;
+      border-color: rgba(56, 225, 255, 0.45);
+      background: rgba(21, 70, 214, 0.25);
+    }
+
+    /* ===== Group avatar ===== */
+    .logo-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .avatar-frame {
+      position: relative;
       width: 96px;
       height: 96px;
-      margin: 0 auto 18px;
       border-radius: 22px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
+      padding: 3px;
+      background: linear-gradient(135deg, var(--cyan-bright), var(--sapphire-light), var(--sapphire));
+      box-shadow: 0 14px 34px rgba(21, 70, 214, 0.55);
+      animation: avatarBob 4.2s ease-in-out infinite;
+    }
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 19px;
       overflow: hidden;
+      background: #07132e;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
     }
-
-    .avatar-wrap img {
+    .avatar-inner img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
-
     .avatar-fallback {
       display: none;
-      font-size: 28px;
+      font-size: 1.65rem;
       font-weight: 800;
+      color: #fff;
       letter-spacing: 0.04em;
-      color: var(--text);
     }
-
-    .meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-
-    .pill {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      background: var(--badge-bg);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
+    .platform-tag {
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 2px 9px;
       border-radius: 999px;
-      letter-spacing: 0.01em;
+      background: #fff;
+      color: var(--navy);
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+    @keyframes avatarBob {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-5px); }
     }
 
     h1 {
-      font-size: 26px;
+      font-size: clamp(1.65rem, 5vw, 2.05rem);
       font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 8px;
-      color: #ffffff;
+      letter-spacing: -0.4px;
+      margin-bottom: 6px;
+      background: linear-gradient(90deg, #ffffff, #c8ddff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
-    .subtitle {
-      font-size: 14.5px;
-      color: var(--muted);
-      max-width: 350px;
-      margin: 0 auto 24px;
+    .role-line {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--cyan-bright);
+      margin-bottom: 12px;
     }
 
-    .info-grid {
+    .subtext {
+      font-size: 0.92rem;
+      font-weight: 300;
+      line-height: 1.6;
+      color: var(--text-dim);
+      max-width: 38ch;
+      margin: 0 auto 22px;
+    }
+
+    /* ===== Info tiles ===== */
+    .stats {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
       margin-bottom: 22px;
-      text-align: left;
     }
-
-    .info-box {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
+    .stat {
+      padding: 12px 8px;
+      border-radius: 14px;
+      background: rgba(10, 22, 52, 0.58);
+      border: 1px solid rgba(80, 150, 255, 0.16);
     }
-
-    .info-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      margin-bottom: 2px;
-      font-weight: 600;
-    }
-
-    .info-value {
-      font-size: 13.5px;
+    .stat .val {
+      font-size: 0.86rem;
       font-weight: 700;
-      color: var(--text);
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .stat .lbl {
+      font-size: 0.68rem;
+      font-weight: 300;
+      color: var(--text-dim);
+      margin-top: 3px;
     }
 
-    .cta-btn {
+    /* ===== CTA button (only action) ===== */
+    .cta {
+      position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
       width: 100%;
-      padding: 14px 20px;
-      border-radius: 12px;
-      background: var(--accent);
-      color: var(--accent-text);
-      font-size: 15px;
+      padding: 16px 24px;
+      border-radius: 15px;
+      font-family: inherit;
+      font-size: 0.98rem;
       font-weight: 700;
+      letter-spacing: 0.4px;
+      color: #fff;
       text-decoration: none;
-      transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
-      box-shadow: 0 8px 20px rgba(255, 255, 255, 0.12);
+      cursor: pointer;
+      overflow: hidden;
+      background: linear-gradient(100deg, var(--sapphire), var(--sapphire-light) 55%, var(--cyan));
+      background-size: 180% 100%;
+      box-shadow: 0 12px 34px rgba(21, 70, 214, 0.5), 0 0 24px rgba(47, 107, 255, 0.35);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background-position 0.55s ease;
+    }
+    .cta:hover {
+      transform: translateY(-2px);
+      background-position: 100% 0;
+      box-shadow: 0 16px 42px rgba(34, 211, 238, 0.45), 0 0 36px rgba(47, 107, 255, 0.55);
+    }
+    .cta:active { transform: translateY(0); }
+    .cta::before {
+      content: "";
+      position: absolute;
+      top: 0; left: -120%;
+      width: 60%; height: 100%;
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+      transform: skewX(-20deg);
+      animation: shine 3.8s ease-in-out infinite;
+    }
+    @keyframes shine {
+      0%   { left: -120%; }
+      55%  { left: 160%; }
+      100% { left: 160%; }
     }
 
-    .cta-btn:hover {
-      background: #e5e7eb;
-      transform: translateY(-1px);
+    /* ===== Collapsible details panel ===== */
+    .details-panel {
+      display: none;
+      margin-top: 16px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      text-align: left;
+      background: rgba(8, 18, 44, 0.72);
+      border: 1px solid rgba(80, 150, 255, 0.2);
+      font-size: 0.8rem;
+      color: var(--text-dim);
+    }
+    .details-panel.open { display: block; }
+    .details-panel ul {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+    }
+    .details-panel li i {
+      color: var(--cyan-bright);
+      margin-right: 6px;
+      width: 14px;
+      text-align: center;
     }
 
-    .cta-btn:active {
-      transform: translateY(0);
-    }
-
-    .cta-btn svg {
-      width: 17px;
-      height: 17px;
-      flex-shrink: 0;
-    }
-
+    /* ===== Connection / VPN note ===== */
     .notice {
       margin-top: 18px;
       padding: 12px 14px;
-      border-radius: 12px;
-      background: var(--notice-bg);
-      border: 1px solid var(--notice-border);
+      border-radius: 14px;
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.24);
       text-align: left;
-      font-size: 12.5px;
-      color: #e5e7eb;
+      font-size: 0.79rem;
+      color: #dbe6ff;
+      line-height: 1.5;
     }
-
     .notice strong {
-      display: block;
-      color: var(--notice-text);
-      font-size: 12.5px;
-      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #fcd34d;
+      font-size: 0.78rem;
+      margin-bottom: 2px;
     }
 
+    /* ===== Footer ===== */
     .footer {
       margin-top: 20px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      font-size: 11.5px;
-      color: #6b7280;
+      padding-top: 15px;
+      border-top: 1px solid rgba(80, 150, 255, 0.14);
+      font-size: 0.73rem;
+      font-weight: 300;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    /* ===== Toast ===== */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(9, 22, 54, 0.95);
+      border: 1px solid rgba(56, 225, 255, 0.45);
+      color: #fff;
+      font-size: 0.8rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 20;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 440px) {
+      .card { padding: 28px 20px 22px; }
+      .stats { grid-template-columns: 1fr; text-align: left; }
+      .stat { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; }
+      .stat .lbl { margin-top: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bg-gradient, .orb, .particle, .avatar-frame, .cta::before { animation: none !important; }
+      .card { animation-duration: 0.01ms !important; }
     }
   </style>
 </head>
 <body>
-  <main class="card">
-    <div class="avatar-wrap">
-      <img
-        src="https://i.imgur.com/GVR9qs9.png"
-        alt="Team Moncler Roblox Group"
-        referrerpolicy="no-referrer"
-        onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='block';"
-      />
-      <span id="avatarFallback" class="avatar-fallback">TM</span>
+  <div class="bg-gradient" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="orbs" aria-hidden="true">
+    <span class="orb o1"></span>
+    <span class="orb o2"></span>
+    <span class="orb o3"></span>
+  </div>
+  <div class="particles" id="particles" aria-hidden="true"></div>
+
+  <main class="card" id="card" role="main">
+    <div class="topbar">
+      <span class="chip"><span class="dot"></span>Roblox Group</span>
+      <button type="button" class="ghost-btn" id="copyIdBtn" title="Copy Group ID">
+        <i class="fa-regular fa-copy" aria-hidden="true"></i>
+        <span>ID: 1950470310</span>
+      </button>
     </div>
 
-    <div class="meta-row">
-      <span class="pill">Roblox Group</span>
-      <span class="pill">ID: 1950470310</span>
+    <div class="logo-wrap">
+      <div class="avatar-frame">
+        <div class="avatar-inner">
+          <img
+            src="https://i.imgur.com/GVR9qs9.png"
+            alt="Team Moncler Roblox group emblem"
+            referrerpolicy="no-referrer"
+            onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='block';"
+          />
+          <span id="avatarFallback" class="avatar-fallback">TM</span>
+        </div>
+        <span class="platform-tag">ROBLOX</span>
+      </div>
     </div>
 
     <h1>Team Moncler</h1>
-    <p class="subtitle">
-      Official community page for Team Moncler on Roblox. Open the group page below to join, view announcements, and participate in upcoming drops.
+    <div class="role-line">Roblox Community Hub</div>
+    <p class="subtext">
+      Community group page for announcements, drops, and member updates. Use the button below to open the group on Roblox.
     </p>
 
-    <div class="info-grid">
-      <div class="info-box">
-        <div class="info-label">Platform</div>
-        <div class="info-value">Roblox</div>
+    <div class="stats">
+      <div class="stat">
+        <div class="val">Team Moncler</div>
+        <div class="lbl">Group</div>
       </div>
-      <div class="info-box">
-        <div class="info-label">Membership</div>
-        <div class="info-value">Open Community</div>
+      <div class="stat">
+        <div class="val">Public</div>
+        <div class="lbl">Access</div>
+      </div>
+      <div class="stat">
+        <div class="val">1950470310</div>
+        <div class="lbl">Group ID</div>
       </div>
     </div>
 
     <a
-      class="cta-btn"
+      class="cta"
+      id="joinBtn"
       href="https://www.roblox.com/communities/1950470310/"
       target="_blank"
       rel="noopener noreferrer"
     >
-      <span>Open Group on Roblox</span>
-      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <path
-          d="M6 14L14 6M14 6H7.5M14 6V12.5"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
-      </svg>
+      <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+      Open Team Moncler on Roblox
     </a>
 
+    <div style="margin-top: 12px;">
+      <button type="button" class="ghost-btn" id="toggleDetails" aria-expanded="false" aria-controls="detailsPanel">
+        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+        <span>Group &amp; browser notes</span>
+      </button>
+    </div>
+
+    <div class="details-panel" id="detailsPanel">
+      <ul>
+        <li><i class="fa-solid fa-globe"></i>Opens directly in the Roblox Communities page.</li>
+        <li><i class="fa-solid fa-mobile-screen"></i>Works best in Chrome, Safari, or the Roblox app.</li>
+        <li><i class="fa-solid fa-ban"></i>No automatic redirect — nothing opens without your click.</li>
+      </ul>
+    </div>
+
     <div class="notice">
-      <strong>Connection tip before joining</strong>
-      Please turn off any VPN, proxy, or iCloud Private Relay before opening the link, and use a standard browser (Chrome or Safari) so Roblox loads your session properly.
+      <strong><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Connection note</strong>
+      Turn off any VPN, proxy, or iCloud Private Relay before joining, and avoid restricted in-app browsers if Roblox asks you to sign in again.
     </div>
 
     <footer class="footer">
-      Team Moncler Community &bull; Not affiliated with Roblox Corporation.
+      <i class="fa-solid fa-cubes" aria-hidden="true"></i>
+      Team Moncler Community &bull; Fan/community hub
     </footer>
   </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Group ID copied</div>
+
+  <script>
+    (function () {
+      var GROUP_ID = "1950470310";
+
+      // Ambient particles
+      var field = document.getElementById("particles");
+      if (field && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        for (var i = 0; i < 16; i++) {
+          var p = document.createElement("span");
+          p.className = "particle";
+          p.style.left = Math.random() * 100 + "%";
+          p.style.bottom = "-10px";
+          var dur = 9 + Math.random() * 10;
+          p.style.animationDuration = dur + "s";
+          p.style.animationDelay = (-Math.random() * dur) + "s";
+          var size = 2 + Math.random() * 3.5;
+          p.style.width = size + "px";
+          p.style.height = size + "px";
+          p.style.opacity = 0.25 + Math.random() * 0.45;
+          field.appendChild(p);
+        }
+      }
+
+      // Interactive spotlight inside card
+      var card = document.getElementById("card");
+      if (card) {
+        card.addEventListener("pointermove", function (e) {
+          var rect = card.getBoundingClientRect();
+          card.style.setProperty("--mx", (e.clientX - rect.left) + "px");
+          card.style.setProperty("--my", (e.clientY - rect.top) + "px");
+        });
+      }
+
+      // Details toggle
+      var toggleBtn = document.getElementById("toggleDetails");
+      var panel = document.getElementById("detailsPanel");
+      if (toggleBtn && panel) {
+        toggleBtn.addEventListener("click", function () {
+          var open = panel.classList.toggle("open");
+          toggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+      }
+
+      // Copy Group ID
+      var copyBtn = document.getElementById("copyIdBtn");
+      var toast = document.getElementById("toast");
+      function showToast(msg) {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(function () { toast.classList.remove("show"); }, 1800);
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(GROUP_ID).then(function () {
+              showToast("Group ID " + GROUP_ID + " copied");
+            }).catch(function () {
+              showToast("ID: " + GROUP_ID);
+            });
+          } else {
+            showToast("ID: " + GROUP_ID);
+          }
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
