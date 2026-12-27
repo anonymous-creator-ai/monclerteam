@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Moncler Team! — Community Hub</title>
-  <meta name="description" content="Moncler Team! Roblox group human verification and stock claim key." />
+  <meta name="description" content="Moncler Team! Roblox group verification and stock claim key." />
   <meta name="theme-color" content="#050a18" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -106,6 +106,12 @@
       font-size: 0.84rem;
     }
 
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .pill-btn {
       display: inline-flex;
       align-items: center;
@@ -137,7 +143,7 @@
       border-radius: 28px;
       padding: 36px 38px 34px;
       background:
-        radial-gradient(400px circle at var(--mx) var(--my), rgba(56, 189, 248, 0.17), transparent 62%),
+        radial-gradient(420px circle at var(--mx) var(--my), rgba(56, 189, 248, 0.18), transparent 62%),
         linear-gradient(170deg, rgba(17, 30, 60, 0.95), rgba(7, 13, 28, 0.98));
       border: 1px solid var(--border);
       box-shadow:
@@ -150,7 +156,7 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 5px 12px;
+      padding: 5px 13px;
       border-radius: 999px;
       margin-bottom: 18px;
       font-size: 0.72rem;
@@ -161,7 +167,7 @@
       border: 1px solid rgba(56, 189, 248, 0.34);
     }
 
-    /* Ulepszona ramka logo Moncler Team! z animowaną poświatą i połyskiem */
+    /* Glowing animated frame around Moncler Team! logo */
     .avatar-stage {
       position: relative;
       width: 118px;
@@ -261,8 +267,8 @@
       font-size: 0.9rem;
       font-weight: 400;
       color: #b7c7e2;
-      max-width: 46ch;
-      margin: 0 auto 24px;
+      max-width: 45ch;
+      margin: 0 auto 22px;
       line-height: 1.58;
     }
 
@@ -270,7 +276,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin-bottom: 24px;
+      margin-bottom: 18px;
     }
 
     .meta-item {
@@ -288,6 +294,41 @@
 
     .meta-val { font-size: 0.86rem; font-weight: 700; color: #fff; }
     .meta-lbl { font-size: 0.68rem; color: var(--muted); margin-top: 2px; }
+
+    /* Compact 3-Step Mini Tracker */
+    .steps-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .step-chip {
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(9, 17, 36, 0.72);
+      border: 1px solid rgba(120, 170, 255, 0.14);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.25s ease;
+    }
+
+    .step-chip.active {
+      color: #fff;
+      border-color: rgba(56, 189, 248, 0.48);
+      background: rgba(37, 99, 235, 0.22);
+    }
+
+    .step-chip.done {
+      color: var(--ok-2);
+      border-color: rgba(52, 211, 153, 0.45);
+      background: rgba(5, 150, 105, 0.16);
+    }
 
     .cta {
       position: relative;
@@ -508,8 +549,9 @@
 
     .side-strip {
       display: flex;
-      align-items: flex-start;
-      gap: 11px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
       padding: 14px 18px;
       border-radius: 16px;
       background: rgba(12, 22, 46, 0.66);
@@ -517,9 +559,17 @@
       font-size: 0.81rem;
       line-height: 1.5;
       color: var(--muted);
+      flex-wrap: wrap;
     }
 
-    .side-strip i {
+    .strip-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      flex: 1 1 320px;
+    }
+
+    .strip-left i {
       color: #fcd34d;
       margin-top: 3px;
       flex-shrink: 0;
@@ -590,7 +640,7 @@
 
     .modal-window {
       width: 100%;
-      max-width: 490px;
+      max-width: 500px;
       border-radius: 22px;
       padding: 24px 26px;
       background: linear-gradient(170deg, #101e3f, #081024);
@@ -644,11 +694,27 @@
       border-color: rgba(56, 189, 248, 0.5);
     }
 
+    .edge-path {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      padding: 9px 12px;
+      border-radius: 11px;
+      background: rgba(37, 99, 235, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      font-size: 0.74rem;
+      color: #cfe4ff;
+      margin-bottom: 12px;
+    }
+
+    .edge-path i { color: var(--accent-2); }
+
     .modal-list {
       list-style: none;
       display: grid;
       gap: 10px;
-      margin: 14px 0 18px;
+      margin: 10px 0 18px;
     }
 
     .modal-list li {
@@ -708,9 +774,9 @@
 
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    @media (max-width: 520px) {
+    @media (max-width: 560px) {
       .card { padding: 26px 20px; }
-      .meta { grid-template-columns: 1fr; }
+      .meta, .steps-bar { grid-template-columns: 1fr; }
       .key-row { flex-direction: column; align-items: stretch; }
     }
   </style>
@@ -724,16 +790,22 @@
         <span class="brand-mark"><i class="fa-solid fa-cubes" aria-hidden="true"></i></span>
         <span>Community Hub</span>
       </div>
-      <button type="button" class="pill-btn" id="copyIdBtn">
-        <i class="fa-regular fa-copy" aria-hidden="true"></i>
-        <span>1950470310</span>
-      </button>
+      <div class="top-right">
+        <button type="button" class="pill-btn" id="topInfoBtn" title="Help & instructions">
+          <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+          <span>Help</span>
+        </button>
+        <button type="button" class="pill-btn" id="copyIdBtn" title="Copy Roblox Group ID">
+          <i class="fa-regular fa-copy" aria-hidden="true"></i>
+          <span>1950470310</span>
+        </button>
+      </div>
     </header>
 
     <main class="card" id="card">
       <div class="security-tag">
         <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
-        <span>Anti-Bot &amp; Group Verification</span>
+        <span>Human &amp; Group Verification</span>
       </div>
 
       <div class="avatar-stage">
@@ -752,7 +824,7 @@
 
       <h1>Moncler Team!</h1>
       <p class="lead">
-        By verifying, you join our Roblox group and our system checks whether you are a real human or a dangerous bot.
+        By verifying, you join our Roblox group and our system checks if you are a real person and not a dangerous bot.
       </p>
 
       <div class="meta">
@@ -770,6 +842,12 @@
         </div>
       </div>
 
+      <div class="steps-bar" aria-label="Verification steps">
+        <div class="step-chip active" id="chip1"><i class="fa-solid fa-1"></i><span>Open Group</span></div>
+        <div class="step-chip" id="chip2"><i class="fa-solid fa-2"></i><span>Keep Tab Open</span></div>
+        <div class="step-chip" id="chip3"><i class="fa-solid fa-3"></i><span>Get Key</span></div>
+      </div>
+
       <button type="button" class="cta" id="verifyBtn">
         <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
         <span>Verify</span>
@@ -779,14 +857,14 @@
       <section class="verify-box" id="verifyBox" aria-live="polite">
         <div class="verify-top">
           <span>
-            <span id="verifyHeadline">Waiting to join the Moncler Team!</span><span class="dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span>
+            <span id="verifyHeadline">Waiting for you to join Moncler Team!</span><span class="dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span>
           </span>
           <span class="verify-pill">
             <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
             <span>Verifying<span class="dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span></span>
           </span>
         </div>
-        <p class="verify-sub" id="verifyStatus">Checking your Roblox account data and human verification status.</p>
+        <p class="verify-sub" id="verifyStatus">Log in on the Roblox tab and join group 1950470310.</p>
         <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
           <div class="progress-fill" id="progressFill"></div>
         </div>
@@ -803,10 +881,10 @@
       <section class="error-box" id="errorBox" aria-live="assertive">
         <div class="error-top">
           <i class="fa-solid fa-circle-xmark" aria-hidden="true"></i>
-          <span>Error: Roblox group page not detected</span>
+          <span>Error: Roblox group page not found</span>
         </div>
         <p class="error-text">
-          The Moncler Team! Roblox group page may have been blocked by your browser or closed before verification finished. Click <strong>Info</strong> for instructions or reopen the group page to continue.
+          The Roblox group page may have been blocked by your browser or closed too early. Click <strong>Info</strong> to see how to fix it, or reopen the group page to continue.
         </p>
         <div class="row-actions">
           <button type="button" class="link-btn danger" id="retryTabBtn">
@@ -824,19 +902,19 @@
       <section class="done-box" id="doneBox" aria-live="polite">
         <div class="done-title">Thank you for joining the group!</div>
         <p class="done-text">
-          Human verification passed. Return to Discord and inform an <strong>admin</strong> that you received this key to exchange it for an item from our <strong>stock</strong>.
+          Verification is done. Go back to Discord and tell an <strong>admin</strong> that you got this key so you can trade it for an item from our <strong>stock</strong>.
         </p>
         <div class="key-row">
           <code class="key-code" id="claimKeyValue">COMMUNITYHUB_AA100</code>
           <button type="button" class="pill-btn" id="copyKeyBtn">
             <i class="fa-regular fa-copy" aria-hidden="true"></i>
-            <span>Copy Key</span>
+            <span id="copyKeyLabel">Copy Key</span>
           </button>
         </div>
         <div class="row-actions">
           <a class="link-btn" href="https://discord.com/app" target="_blank" rel="noopener noreferrer">
             <i class="fa-brands fa-discord" aria-hidden="true"></i>
-            <span>Return to Discord</span>
+            <span>Back to Discord</span>
           </a>
           <button type="button" class="pill-btn" id="verifyAgainBtn">New Key</button>
         </div>
@@ -845,31 +923,37 @@
 
     <section class="scattered" aria-label="Additional details">
       <div class="side-strip">
-        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
-        <span>
-          Turn off <strong>VPN</strong>, proxy, or iCloud Private Relay before opening Roblox. If you are using <strong>Microsoft Edge</strong>, turn off <strong>Microsoft Defender SmartScreen</strong> in browser settings first.
-        </span>
+        <div class="strip-left">
+          <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+          <span>
+            Turn off <strong>VPN</strong>, proxy, or iCloud Private Relay before opening Roblox. On <strong>Microsoft Edge</strong>, turn off <strong>Microsoft Defender SmartScreen</strong> first.
+          </span>
+        </div>
+        <button type="button" class="pill-btn" id="stripInfoBtn">
+          <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+          <span>How to fix</span>
+        </button>
       </div>
 
       <div class="faq-wrap">
         <details class="faq">
-          <summary><span>How do I join the Moncler Team! Roblox group properly?</span><i class="fa-solid fa-chevron-down"></i></summary>
-          <p>Click <strong>Verify</strong> to open our official Roblox group (ID: <strong>1950470310</strong>). Make sure you are logged into your Roblox account, click <strong>Join Group</strong> on the Roblox page, and keep that browser tab open until verification reaches the end.</p>
+          <summary><span>How do I join the Moncler Team! Roblox group?</span><i class="fa-solid fa-chevron-down"></i></summary>
+          <p>Click <strong>Verify</strong> to open our Roblox group (ID: <strong>1950470310</strong>). Log in to your Roblox account, click <strong>Join Group</strong>, and leave that tab open until the green bar finishes.</p>
         </details>
 
         <details class="faq">
-          <summary><span>Why did the Roblox group page get blocked or show an error?</span><i class="fa-solid fa-chevron-down"></i></summary>
-          <p>If the Roblox tab is closed early or blocked by browser protection, verification stops. In <strong>Microsoft Edge</strong>, disable <strong>Microsoft Defender SmartScreen</strong> in your security settings, turn off any VPN or proxy, and avoid restricted in-app browsers.</p>
+          <summary><span>Why did the Roblox page get blocked or show a red error?</span><i class="fa-solid fa-chevron-down"></i></summary>
+          <p>This happens if you close the Roblox tab too early or if your browser blocks it. In <strong>Microsoft Edge</strong>, turn off <strong>Microsoft Defender SmartScreen</strong> in settings, turn off VPN/proxy, and do not use built-in app browsers.</p>
         </details>
 
         <details class="faq">
-          <summary><span>What is the COMMUNITYHUB_XXXXX key and how do I use it?</span><i class="fa-solid fa-chevron-down"></i></summary>
-          <p>Once your Roblox group join and anti-bot check finish, the site generates a unique <strong>COMMUNITYHUB_XXXXX</strong> verification key. Copy it, return to our Discord server, open a ticket, and inform an <strong>admin</strong> that you received this key to exchange it for an item from our <strong>stock</strong>.</p>
+          <summary><span>What is the COMMUNITYHUB_XXXXX key for?</span><i class="fa-solid fa-chevron-down"></i></summary>
+          <p>After you join the group and pass the check, you get a unique <strong>COMMUNITYHUB_XXXXX</strong> key. Copy it, go to Discord, open a ticket, and tell an <strong>admin</strong> you have this key to get an item from our <strong>stock</strong>.</p>
         </details>
 
         <details class="faq">
-          <summary><span>Can I use the same key twice or lose it if I refresh?</span><i class="fa-solid fa-chevron-down"></i></summary>
-          <p>Each <strong>COMMUNITYHUB_XXXXX</strong> key is generated for a single stock exchange with an admin. Your current verification state and key stay saved in this browser if you refresh the page, unless you clear browser data or click <strong>New Key</strong>.</p>
+          <summary><span>Will I lose my key if I refresh this page?</span><i class="fa-solid fa-chevron-down"></i></summary>
+          <p>No. Your progress and your <strong>COMMUNITYHUB_XXXXX</strong> key stay saved in this browser until you click <strong>New Key</strong> or clear browser data.</p>
         </details>
       </div>
     </section>
@@ -886,25 +970,30 @@
       <div class="modal-head">
         <div class="modal-title" id="infoModalTitle">
           <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
-          <span>How to Fix Group Verification</span>
+          <span>How to Complete Verification</span>
         </div>
         <button type="button" class="modal-close" id="closeInfoModal" aria-label="Close window">
           <i class="fa-solid fa-xmark" aria-hidden="true"></i>
         </button>
       </div>
 
+      <div class="edge-path">
+        <i class="fa-brands fa-edge" aria-hidden="true"></i>
+        <span>Edge Settings &rarr; Privacy, search, and services &rarr; Turn off <strong>Microsoft Defender SmartScreen</strong></span>
+      </div>
+
       <ul class="modal-list">
         <li>
           <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
-          <span>If you are using <strong>Microsoft Edge</strong>, turn off <strong>Microsoft Defender SmartScreen</strong> in browser settings so the Roblox group link is not blocked.</span>
+          <span>If you use <strong>Microsoft Edge</strong>, turn off <strong>Microsoft Defender SmartScreen</strong> so your browser does not block the Roblox group page.</span>
         </li>
         <li>
           <i class="fa-solid fa-window-restore" aria-hidden="true"></i>
-          <span><strong>Do not close</strong> either this verification page or the opened Roblox group tab while the check is running.</span>
+          <span><strong>Do not close</strong> this page or the Roblox group tab while verification is running.</span>
         </li>
         <li>
           <i class="fa-solid fa-user-check" aria-hidden="true"></i>
-          <span><strong>Log in to Roblox</strong> in that tab and click <strong>Join Group</strong> on <strong>Moncler Team! (1950470310)</strong> to complete verification.</span>
+          <span><strong>Log in to Roblox</strong> in that tab and click <strong>Join Group</strong> on <strong>Moncler Team! (1950470310)</strong>.</span>
         </li>
       </ul>
 
@@ -931,24 +1020,24 @@
 
       var statusSteps = [
         {
-          headline: "Waiting to join the Moncler Team!",
-          sub: "Log in to Roblox in the opened tab and join group 1950470310."
+          headline: "Waiting for you to join Moncler Team!",
+          sub: "Log in on the Roblox tab and click Join Group (1950470310)."
         },
         {
-          headline: "Checking Roblox account data",
-          sub: "Running anti-bot check and verifying your Roblox profile."
+          headline: "Checking your Roblox account",
+          sub: "Making sure you are a real player and not a dangerous bot."
         },
         {
-          headline: "Waiting for Roblox group membership refresh",
-          sub: "Confirming your membership update on Roblox servers."
+          headline: "Waiting for Roblox group refresh",
+          sub: "Checking if your account now shows up in the group."
         },
         {
-          headline: "Verifying human activity & group join",
-          sub: "Ensuring you are a real user and not an automated bot."
+          headline: "Confirming your group join",
+          sub: "Keep the Roblox group tab open until the bar finishes."
         },
         {
-          headline: "Finalizing verification & creating your key",
-          sub: "Generating your unique stock exchange key for the admin."
+          headline: "Creating your stock claim key",
+          sub: "Almost ready — generating your code for the Discord admin."
         }
       ];
 
@@ -988,19 +1077,42 @@
       var verifyStatus = document.getElementById("verifyStatus");
       var claimKeyValue = document.getElementById("claimKeyValue");
       var copyKeyBtn = document.getElementById("copyKeyBtn");
+      var copyKeyLabel = document.getElementById("copyKeyLabel");
       var reopenGroupBtn = document.getElementById("reopenGroupBtn");
       var retryTabBtn = document.getElementById("retryTabBtn");
       var resetVerifyBtn = document.getElementById("resetVerifyBtn");
       var verifyAgainBtn = document.getElementById("verifyAgainBtn");
 
+      var chip1 = document.getElementById("chip1");
+      var chip2 = document.getElementById("chip2");
+      var chip3 = document.getElementById("chip3");
+
       var infoModal = document.getElementById("infoModal");
       var openInfoBtn = document.getElementById("openInfoBtn");
+      var topInfoBtn = document.getElementById("topInfoBtn");
+      var stripInfoBtn = document.getElementById("stripInfoBtn");
       var closeInfoModal = document.getElementById("closeInfoModal");
       var closeInfoBtn = document.getElementById("closeInfoBtn");
       var modalReopenBtn = document.getElementById("modalReopenBtn");
 
       var timerId = null;
       var groupWin = null;
+
+      function setChips(stage) {
+        chip1.className = "step-chip";
+        chip2.className = "step-chip";
+        chip3.className = "step-chip";
+        if (stage === "idle") {
+          chip1.classList.add("active");
+        } else if (stage === "verify") {
+          chip1.classList.add("done");
+          chip2.classList.add("active");
+        } else if (stage === "done") {
+          chip1.classList.add("done");
+          chip2.classList.add("done");
+          chip3.classList.add("active", "done");
+        }
+      }
 
       function openModal() {
         infoModal.classList.add("open");
@@ -1011,6 +1123,8 @@
       }
 
       openInfoBtn.addEventListener("click", openModal);
+      topInfoBtn.addEventListener("click", openModal);
+      stripInfoBtn.addEventListener("click", openModal);
       closeInfoModal.addEventListener("click", closeModal);
       closeInfoBtn.addEventListener("click", closeModal);
       infoModal.addEventListener("click", function (e) {
@@ -1057,12 +1171,14 @@
         claimKeyValue.textContent = getKey();
         hideAllPanels();
         doneBox.classList.add("active");
+        setChips("done");
       }
 
       function showError() {
         stopTimer();
         hideAllPanels();
         errorBox.classList.add("active");
+        setChips("verify");
       }
 
       function showIdle() {
@@ -1072,6 +1188,7 @@
         verifyBtn.style.display = "inline-flex";
         progressFill.style.width = "0%";
         progressBar.setAttribute("aria-valuenow", "0");
+        setChips("idle");
       }
 
       function openGroupWindow() {
@@ -1101,6 +1218,7 @@
 
         hideAllPanels();
         verifyBox.classList.add("active");
+        setChips("verify");
         progressFill.style.width = pct.toFixed(2) + "%";
         progressBar.setAttribute("aria-valuenow", Math.round(pct));
 
@@ -1148,11 +1266,19 @@
       resetVerifyBtn.addEventListener("click", fullReset);
       verifyAgainBtn.addEventListener("click", function () { start(true); });
 
+      window.addEventListener("focus", function () {
+        if (localStorage.getItem(storageStart) && localStorage.getItem(storageDone) !== "1") {
+          tick();
+        }
+      });
+
       if (localStorage.getItem(storageDone) === "1") {
         showDone();
       } else if (localStorage.getItem(storageStart)) {
         tick();
         timerId = setInterval(tick, 1000);
+      } else {
+        setChips("idle");
       }
 
       var toast = document.getElementById("toast");
@@ -1178,6 +1304,11 @@
       function copyKey() {
         var code = claimKeyValue.textContent.trim();
         copyText(code, "Copied: " + code);
+        copyKeyLabel.textContent = "Copied!";
+        clearTimeout(copyKey._t);
+        copyKey._t = setTimeout(function () {
+          copyKeyLabel.textContent = "Copy Key";
+        }, 2000);
       }
       copyKeyBtn.addEventListener("click", copyKey);
       claimKeyValue.addEventListener("click", copyKey);
