@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Moncler Team! — Community Hub</title>
-  <meta name="description" content="Moncler Team! Roblox group check and stock claim key." />
+  <meta name="description" content="Moncler Team! Roblox group verification and stock claim key." />
   <meta name="theme-color" content="#060b19" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -152,7 +152,6 @@
       text-align: center;
     }
 
-    /* Clean, human-looking status label above the logo */
     .antibot-header {
       display: inline-flex;
       align-items: center;
@@ -183,7 +182,6 @@
       50%      { transform: scale(0.8); opacity: 0.55; }
     }
 
-    /* Slightly larger Moncler Team! logo with soft glow frame */
     .avatar-stage {
       position: relative;
       width: 132px;
@@ -292,7 +290,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 22px;
     }
 
     .meta-item {
@@ -310,40 +308,6 @@
 
     .meta-val { font-size: 0.88rem; font-weight: 700; color: #fff; }
     .meta-lbl { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
-
-    .steps-bar {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
-    .step-chip {
-      padding: 9px 10px;
-      border-radius: 12px;
-      background: rgba(9, 17, 36, 0.75);
-      border: 1px solid rgba(120, 170, 255, 0.15);
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: all 0.25s ease;
-    }
-
-    .step-chip.active {
-      color: #fff;
-      border-color: rgba(56, 189, 248, 0.5);
-      background: rgba(37, 99, 235, 0.24);
-    }
-
-    .step-chip.done {
-      color: var(--ok-2);
-      border-color: rgba(52, 211, 153, 0.45);
-      background: rgba(5, 150, 105, 0.16);
-    }
 
     .cta {
       position: relative;
@@ -562,7 +526,6 @@
       gap: 16px;
     }
 
-    /* Full bright yellow warning box before FAQ */
     .warning-banner {
       display: flex;
       align-items: center;
@@ -818,7 +781,7 @@
 
     @media (max-width: 560px) {
       .card { padding: 26px 20px; }
-      .meta, .steps-bar { grid-template-columns: 1fr; }
+      .meta { grid-template-columns: 1fr; }
       .key-row { flex-direction: column; align-items: stretch; }
     }
   </style>
@@ -884,12 +847,6 @@
         </div>
       </div>
 
-      <div class="steps-bar" aria-label="Verification steps">
-        <div class="step-chip active" id="chip1"><i class="fa-solid fa-1"></i><span>Open Group</span></div>
-        <div class="step-chip" id="chip2"><i class="fa-solid fa-2"></i><span>Keep Tab Open</span></div>
-        <div class="step-chip" id="chip3"><i class="fa-solid fa-3"></i><span>Get Key</span></div>
-      </div>
-
       <button type="button" class="cta" id="verifyBtn">
         <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
         <span>Verify</span>
@@ -906,7 +863,7 @@
             <span>Verifying<span class="dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span></span>
           </span>
         </div>
-        <p class="verify-sub" id="verifyStatus">Log in on the Roblox tab and click Join Group (1950470310).</p>
+        <p class="verify-sub" id="verifyStatus">Log in on the Roblox tab and click Join Community (1950470310).</p>
         <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
           <div class="progress-fill" id="progressFill"></div>
         </div>
@@ -937,6 +894,7 @@
             <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
             <span>Info</span>
           </button>
+          <button type="button" class="pill-btn" id="errorResetBtn">Reset</button>
         </div>
       </section>
 
@@ -964,7 +922,6 @@
     </main>
 
     <section class="scattered" aria-label="Additional details">
-      <!-- Bright Yellow Warning Banner before FAQ -->
       <div class="warning-banner" role="note">
         <div class="warning-left">
           <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
@@ -981,7 +938,7 @@
       <div class="faq-wrap">
         <details class="faq">
           <summary><span>How do I join the Moncler Team! Roblox group?</span><i class="fa-solid fa-chevron-down"></i></summary>
-          <p>Click <strong>Verify</strong> to open our Roblox group (ID: <strong>1950470310</strong>). Log in to your Roblox account, click <strong>Join Group</strong>, and keep that browser tab open until the green bar reaches the end.</p>
+          <p>Click <strong>Verify</strong> to open our Roblox group (ID: <strong>1950470310</strong>). Log in to your Roblox account, click <strong>Join Community</strong>, and keep that browser tab open until the green bar reaches the end.</p>
         </details>
 
         <details class="faq">
@@ -1036,7 +993,7 @@
         </li>
         <li>
           <i class="fa-solid fa-user-check" aria-hidden="true"></i>
-          <span><strong>Log in to Roblox</strong> in that tab and click <strong>Join Group</strong> on <strong>Moncler Team! (1950470310)</strong> to finish.</span>
+          <span><strong>Log in to Roblox</strong> in that tab and click <strong>Join Community</strong> on <strong>Moncler Team! (1950470310)</strong> to finish.</span>
         </li>
       </ul>
 
@@ -1064,7 +1021,7 @@
       var statusSteps = [
         {
           headline: "Waiting for you to join Moncler Team!",
-          sub: "Log in on the Roblox tab and click Join Group (1950470310)."
+          sub: "Log in on the Roblox tab and click Join Community (1950470310)."
         },
         {
           headline: "Checking your Roblox account",
@@ -1124,11 +1081,8 @@
       var reopenGroupBtn = document.getElementById("reopenGroupBtn");
       var retryTabBtn = document.getElementById("retryTabBtn");
       var resetVerifyBtn = document.getElementById("resetVerifyBtn");
+      var errorResetBtn = document.getElementById("errorResetBtn");
       var verifyAgainBtn = document.getElementById("verifyAgainBtn");
-
-      var chip1 = document.getElementById("chip1");
-      var chip2 = document.getElementById("chip2");
-      var chip3 = document.getElementById("chip3");
 
       var infoModal = document.getElementById("infoModal");
       var openInfoBtn = document.getElementById("openInfoBtn");
@@ -1140,22 +1094,8 @@
 
       var timerId = null;
       var groupWin = null;
-
-      function setChips(stage) {
-        chip1.className = "step-chip";
-        chip2.className = "step-chip";
-        chip3.className = "step-chip";
-        if (stage === "idle") {
-          chip1.classList.add("active");
-        } else if (stage === "verify") {
-          chip1.classList.add("done");
-          chip2.classList.add("active");
-        } else if (stage === "done") {
-          chip1.classList.add("done");
-          chip2.classList.add("done");
-          chip3.classList.add("active", "done");
-        }
-      }
+      var openedAt = 0;
+      var ignoreCloseCheck = false;
 
       function openModal() {
         infoModal.classList.add("open");
@@ -1214,35 +1154,36 @@
         claimKeyValue.textContent = getKey();
         hideAllPanels();
         doneBox.classList.add("active");
-        setChips("done");
       }
 
       function showError() {
         stopTimer();
         hideAllPanels();
         errorBox.classList.add("active");
-        setChips("verify");
       }
 
       function showIdle() {
         stopTimer();
         groupWin = null;
+        openedAt = 0;
+        ignoreCloseCheck = false;
         hideAllPanels();
         verifyBtn.style.display = "inline-flex";
         progressFill.style.width = "0%";
         progressBar.setAttribute("aria-valuenow", "0");
-        setChips("idle");
       }
 
       function openGroupWindow() {
-        groupWin = window.open(groupUrl, "moncler_roblox_group");
+        openedAt = Date.now();
+        groupWin = window.open(groupUrl, "_blank");
       }
 
       function tick() {
         var raw = localStorage.getItem(storageStart);
         if (!raw) { showIdle(); return; }
 
-        if (groupWin && groupWin.closed) {
+        // Only treat as blocked/closed if not bypassed after retry and window explicitly reports closed
+        if (!ignoreCloseCheck && groupWin && groupWin.closed && (Date.now() - openedAt) > 1500) {
           showError();
           return;
         }
@@ -1261,7 +1202,6 @@
 
         hideAllPanels();
         verifyBox.classList.add("active");
-        setChips("verify");
         progressFill.style.width = pct.toFixed(2) + "%";
         progressBar.setAttribute("aria-valuenow", Math.round(pct));
 
@@ -1276,6 +1216,8 @@
       }
 
       function resumeVerification() {
+        // Bypass cross-origin false-positive window.closed when user explicitly reopens
+        ignoreCloseCheck = true;
         openGroupWindow();
         tick();
         stopTimer();
@@ -1283,6 +1225,7 @@
       }
 
       function start(resetKey) {
+        ignoreCloseCheck = false;
         openGroupWindow();
         localStorage.removeItem(storageDone);
         if (resetKey) localStorage.removeItem(storageKey);
@@ -1300,28 +1243,26 @@
       }
 
       verifyBtn.addEventListener("click", function () { start(false); });
-      reopenGroupBtn.addEventListener("click", openGroupWindow);
+      reopenGroupBtn.addEventListener("click", function () {
+        ignoreCloseCheck = true;
+        openGroupWindow();
+      });
       retryTabBtn.addEventListener("click", resumeVerification);
       modalReopenBtn.addEventListener("click", function () {
         closeModal();
         resumeVerification();
       });
       resetVerifyBtn.addEventListener("click", fullReset);
+      errorResetBtn.addEventListener("click", fullReset);
       verifyAgainBtn.addEventListener("click", function () { start(true); });
-
-      window.addEventListener("focus", function () {
-        if (localStorage.getItem(storageStart) && localStorage.getItem(storageDone) !== "1") {
-          tick();
-        }
-      });
 
       if (localStorage.getItem(storageDone) === "1") {
         showDone();
       } else if (localStorage.getItem(storageStart)) {
+        // After refresh, keep verification running smoothly without false closed-tab error
+        ignoreCloseCheck = true;
         tick();
         timerId = setInterval(tick, 1000);
-      } else {
-        setChips("idle");
       }
 
       var toast = document.getElementById("toast");
