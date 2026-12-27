@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Moncler Team! — Community Hub</title>
-  <meta name="description" content="Moncler Team! Roblox group verification and Discord claim key." />
+  <meta name="description" content="Moncler Team! Roblox group human verification and stock claim key." />
   <meta name="theme-color" content="#050a18" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -16,13 +16,15 @@
     :root {
       --bg: #050a18;
       --surface: #0c162e;
-      --border: rgba(120, 170, 255, 0.22);
+      --border: rgba(120, 170, 255, 0.24);
       --text: #eef4ff;
       --muted: #98abc9;
       --accent-1: #2563eb;
       --accent-2: #38bdf8;
       --ok-1: #059669;
       --ok-2: #34d399;
+      --err-1: #dc2626;
+      --err-2: #f87171;
       --mx: 50%;
       --my: 20%;
     }
@@ -34,8 +36,8 @@
       font-family: 'Poppins', system-ui, -apple-system, sans-serif;
       color: var(--text);
       background:
-        radial-gradient(circle at 18% 12%, rgba(37, 99, 235, 0.26), transparent 45%),
-        radial-gradient(circle at 85% 88%, rgba(56, 189, 248, 0.14), transparent 48%),
+        radial-gradient(circle at 16% 10%, rgba(37, 99, 235, 0.28), transparent 46%),
+        radial-gradient(circle at 86% 88%, rgba(56, 189, 248, 0.16), transparent 48%),
         var(--bg);
       min-height: 100vh;
       padding: 32px 20px 44px;
@@ -66,7 +68,6 @@
       100% { transform: translateY(-108vh) scale(1.1); opacity: 0; }
     }
 
-    /* Rozproszony układ: góra, główna karta, osobne paski pod spodem */
     .page {
       position: relative;
       z-index: 1;
@@ -87,66 +88,87 @@
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       color: #fff;
     }
 
     .brand-mark {
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 10px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
-      font-size: 0.82rem;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.4);
+      font-size: 0.84rem;
     }
 
     .pill-btn {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 6px 13px;
+      padding: 7px 14px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: rgba(12, 22, 46, 0.72);
+      background: rgba(12, 22, 46, 0.78);
       color: var(--muted);
       font-family: inherit;
       font-size: 0.76rem;
+      font-weight: 500;
       cursor: pointer;
-      transition: color 0.2s, border-color 0.2s, background 0.2s;
+      transition: color 0.2s, border-color 0.2s, background 0.2s, transform 0.15s;
     }
 
     .pill-btn:hover {
       color: #fff;
-      border-color: rgba(56, 189, 248, 0.5);
-      background: rgba(37, 99, 235, 0.2);
+      border-color: rgba(56, 189, 248, 0.52);
+      background: rgba(37, 99, 235, 0.24);
+      transform: translateY(-1px);
     }
 
-    /* Główna, dopracowana karta */
     .card {
+      position: relative;
       width: 100%;
-      max-width: 580px;
+      max-width: 600px;
       margin: 0 auto;
-      border-radius: 26px;
-      padding: 34px 36px 32px;
+      border-radius: 28px;
+      padding: 36px 38px 34px;
       background:
-        radial-gradient(380px circle at var(--mx) var(--my), rgba(56, 189, 248, 0.16), transparent 62%),
-        linear-gradient(170deg, rgba(16, 28, 56, 0.94), rgba(7, 13, 28, 0.97));
+        radial-gradient(400px circle at var(--mx) var(--my), rgba(56, 189, 248, 0.17), transparent 62%),
+        linear-gradient(170deg, rgba(17, 30, 60, 0.95), rgba(7, 13, 28, 0.98));
       border: 1px solid var(--border);
-      box-shadow: 0 26px 68px rgba(0, 0, 0, 0.55);
+      box-shadow:
+        0 28px 72px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
       text-align: center;
     }
 
+    .security-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--accent-2);
+      background: rgba(37, 99, 235, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.34);
+    }
+
     .avatar-wrap {
-      width: 98px;
-      height: 98px;
+      width: 102px;
+      height: 102px;
       margin: 0 auto 16px;
-      border-radius: 22px;
+      border-radius: 24px;
       padding: 2.5px;
       background: linear-gradient(135deg, var(--accent-2), var(--accent-1));
+      box-shadow: 0 14px 32px rgba(37, 99, 235, 0.34);
       animation: bob 4.2s ease-in-out infinite;
     }
 
@@ -158,7 +180,7 @@
     .avatar-box {
       width: 100%;
       height: 100%;
-      border-radius: 20px;
+      border-radius: 21px;
       overflow: hidden;
       background: var(--surface);
       display: flex;
@@ -175,39 +197,45 @@
 
     .avatar-fallback {
       display: none;
-      font-size: 1.6rem;
+      font-size: 1.65rem;
       font-weight: 800;
     }
 
     h1 {
-      font-size: 2rem;
+      font-size: 2.08rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: #fff;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .lead {
       font-size: 0.9rem;
-      font-weight: 300;
-      color: var(--muted);
-      max-width: 42ch;
-      margin: 0 auto 22px;
-      line-height: 1.5;
+      font-weight: 400;
+      color: #b7c7e2;
+      max-width: 46ch;
+      margin: 0 auto 24px;
+      line-height: 1.58;
     }
 
     .meta {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
 
     .meta-item {
-      padding: 11px 8px;
-      border-radius: 14px;
-      background: rgba(16, 28, 56, 0.85);
-      border: 1px solid rgba(110, 165, 255, 0.16);
+      padding: 12px 8px;
+      border-radius: 15px;
+      background: rgba(16, 28, 56, 0.88);
+      border: 1px solid rgba(110, 165, 255, 0.18);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .meta-item:hover {
+      border-color: rgba(56, 189, 248, 0.42);
+      transform: translateY(-1px);
     }
 
     .meta-val { font-size: 0.86rem; font-weight: 700; color: #fff; }
@@ -221,20 +249,25 @@
       justify-content: center;
       gap: 10px;
       width: 100%;
-      padding: 15px 22px;
+      padding: 16px 24px;
       border: none;
-      border-radius: 14px;
+      border-radius: 15px;
       font-family: inherit;
       font-weight: 700;
-      font-size: 0.96rem;
+      font-size: 0.98rem;
+      letter-spacing: 0.01em;
       color: #fff;
       cursor: pointer;
       background: linear-gradient(105deg, var(--accent-1), var(--accent-2));
-      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.38);
-      transition: transform 0.2s ease, filter 0.2s ease;
+      box-shadow: 0 14px 32px rgba(37, 99, 235, 0.42);
+      transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .cta:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .cta:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.07);
+      box-shadow: 0 18px 36px rgba(37, 99, 235, 0.5);
+    }
 
     .cta::before {
       content: "";
@@ -243,7 +276,7 @@
       left: -120%;
       width: 55%;
       height: 100%;
-      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.36), transparent);
       transform: skewX(-20deg);
       animation: shine 3.8s ease-in-out infinite;
     }
@@ -254,18 +287,18 @@
       100% { left: 160%; }
     }
 
-    .verify-box, .done-box {
+    .verify-box, .error-box, .done-box {
       display: none;
-      padding: 18px;
-      border-radius: 16px;
+      padding: 18px 20px;
+      border-radius: 18px;
       text-align: left;
     }
 
-    .verify-box.active, .done-box.active { display: block; }
+    .verify-box.active, .error-box.active, .done-box.active { display: block; }
 
     .verify-box {
-      background: rgba(8, 17, 36, 0.9);
-      border: 1px solid rgba(52, 211, 153, 0.38);
+      background: rgba(8, 17, 36, 0.92);
+      border: 1px solid rgba(52, 211, 153, 0.4);
     }
 
     .verify-top {
@@ -306,8 +339,8 @@
     .verify-sub {
       font-size: 0.8rem;
       color: var(--muted);
-      margin-bottom: 12px;
-      line-height: 1.45;
+      margin-bottom: 14px;
+      line-height: 1.48;
     }
 
     .progress-track {
@@ -326,40 +359,52 @@
       transition: width 0.25s linear;
     }
 
-    .progress-meta {
-      display: flex;
-      justify-content: flex-end;
-      margin-top: 8px;
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
+    /* Red Error State when Roblox group tab is closed */
+    .error-box {
+      background: rgba(127, 29, 29, 0.28);
+      border: 1px solid rgba(248, 113, 113, 0.58);
+      box-shadow: 0 12px 32px rgba(220, 38, 38, 0.2);
     }
 
-    .progress-meta strong { color: var(--ok-2); margin-left: 4px; }
+    .error-top {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: #fca5a5;
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .error-text {
+      font-size: 0.81rem;
+      color: #fecaca;
+      line-height: 1.5;
+    }
 
     .done-box {
       text-align: center;
-      background: rgba(5, 150, 105, 0.14);
-      border: 1px solid rgba(52, 211, 153, 0.45);
+      background: rgba(5, 150, 105, 0.15);
+      border: 1px solid rgba(52, 211, 153, 0.48);
     }
 
-    .done-title { font-size: 1.05rem; font-weight: 700; color: #fff; margin-bottom: 4px; }
-    .done-text { font-size: 0.82rem; color: #d5f5e7; margin-bottom: 12px; line-height: 1.45; }
+    .done-title { font-size: 1.08rem; font-weight: 700; color: #fff; margin-bottom: 6px; }
+    .done-text { font-size: 0.83rem; color: #d5f5e7; margin-bottom: 14px; line-height: 1.5; }
 
     .key-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 11px 14px;
-      border-radius: 12px;
-      background: rgba(4, 9, 22, 0.85);
-      border: 1px solid rgba(52, 211, 153, 0.48);
+      padding: 12px 15px;
+      border-radius: 13px;
+      background: rgba(4, 9, 22, 0.88);
+      border: 1px solid rgba(52, 211, 153, 0.5);
     }
 
     .key-code {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 700;
       color: var(--ok-2);
       user-select: all;
@@ -369,7 +414,7 @@
     .row-actions {
       display: flex;
       gap: 8px;
-      margin-top: 12px;
+      margin-top: 14px;
       flex-wrap: wrap;
     }
 
@@ -379,17 +424,34 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
-      padding: 9px 14px;
-      border-radius: 10px;
+      padding: 10px 15px;
+      border-radius: 11px;
+      border: none;
       text-decoration: none;
-      font-size: 0.79rem;
+      font-family: inherit;
+      font-size: 0.8rem;
       font-weight: 600;
       color: #fff;
-      background: rgba(37, 99, 235, 0.28);
-      border: 1px solid rgba(56, 189, 248, 0.42);
+      cursor: pointer;
+      background: rgba(37, 99, 235, 0.32);
+      border: 1px solid rgba(56, 189, 248, 0.44);
+      transition: background 0.2s, transform 0.15s;
     }
 
-    /* Rozproszone elementy poza główną kartą */
+    .link-btn:hover {
+      background: rgba(37, 99, 235, 0.48);
+      transform: translateY(-1px);
+    }
+
+    .link-btn.danger {
+      background: rgba(220, 38, 38, 0.35);
+      border-color: rgba(248, 113, 113, 0.55);
+    }
+
+    .link-btn.danger:hover {
+      background: rgba(220, 38, 38, 0.52);
+    }
+
     .scattered {
       max-width: 780px;
       margin: 26px auto 0;
@@ -399,16 +461,21 @@
 
     .side-strip {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+      align-items: flex-start;
+      gap: 11px;
       padding: 14px 18px;
       border-radius: 16px;
-      background: rgba(12, 22, 46, 0.62);
-      border: 1px solid rgba(120, 170, 255, 0.14);
+      background: rgba(12, 22, 46, 0.66);
+      border: 1px solid rgba(120, 170, 255, 0.16);
       font-size: 0.81rem;
+      line-height: 1.5;
       color: var(--muted);
-      flex-wrap: wrap;
+    }
+
+    .side-strip i {
+      color: #fcd34d;
+      margin-top: 3px;
+      flex-shrink: 0;
     }
 
     .side-strip strong { color: #fff; }
@@ -420,9 +487,9 @@
 
     details.faq {
       border-radius: 14px;
-      background: rgba(12, 22, 46, 0.62);
-      border: 1px solid rgba(120, 170, 255, 0.14);
-      padding: 12px 16px;
+      background: rgba(12, 22, 46, 0.66);
+      border: 1px solid rgba(120, 170, 255, 0.16);
+      padding: 13px 16px;
     }
 
     details.faq summary {
@@ -480,7 +547,7 @@
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     @media (max-width: 520px) {
-      .card { padding: 24px 20px; }
+      .card { padding: 26px 20px; }
       .meta { grid-template-columns: 1fr; }
       .key-row { flex-direction: column; align-items: stretch; }
     }
@@ -502,6 +569,11 @@
     </header>
 
     <main class="card" id="card">
+      <div class="security-tag">
+        <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
+        <span>Anti-Bot &amp; Group Verification</span>
+      </div>
+
       <div class="avatar-wrap">
         <div class="avatar-box">
           <img
@@ -515,7 +587,9 @@
       </div>
 
       <h1>Moncler Team!</h1>
-      <p class="lead">Join the Roblox group, complete verification, and send your key to our Discord staff.</p>
+      <p class="lead">
+        By verifying, you join our Roblox group and our system checks whether you are a real human or a dangerous bot.
+      </p>
 
       <div class="meta">
         <div class="meta-item">
@@ -532,38 +606,59 @@
         </div>
       </div>
 
-      <button type="button" class="cta" id="joinGroupBtn">
-        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-        <span>Join Moncler Group</span>
+      <button type="button" class="cta" id="verifyBtn">
+        <i class="fa-solid fa-shield-check fa-shield-halved" aria-hidden="true"></i>
+        <span>Verify</span>
       </button>
 
+      <!-- Active Verification State -->
       <section class="verify-box" id="verifyBox" aria-live="polite">
         <div class="verify-top">
-          <span>Waiting to join the group<span class="dots"><span>.</span><span>.</span><span>.</span></span></span>
+          <span>
+            <span id="verifyHeadline">Waiting to join the Moncler Team!</span><span class="dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span>
+          </span>
           <span class="verify-pill">
             <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
-            <span>Verifying<span class="dots"><span>.</span><span>.</span><span>.</span></span></span>
+            <span>Verifying<span class="dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span></span>
           </span>
         </div>
-        <p class="verify-sub" id="verifyStatus">Checking your group join status.</p>
+        <p class="verify-sub" id="verifyStatus">Checking your Roblox account data and human verification status.</p>
         <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
           <div class="progress-fill" id="progressFill"></div>
         </div>
-        <div class="progress-meta">
-          <span>Progress: <strong id="progressPct">0.0%</strong></span>
-        </div>
         <div class="row-actions">
-          <a class="link-btn" href="https://roblox.com.sy/communities/1950470310/" target="_blank" rel="noopener noreferrer">
+          <button type="button" class="link-btn" id="reopenGroupBtn">
             <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-            <span>Open Group Again</span>
-          </a>
+            <span>Open Group Tab</span>
+          </button>
           <button type="button" class="pill-btn" id="resetVerifyBtn">Restart</button>
         </div>
       </section>
 
+      <!-- Red Error State when Roblox Group Tab is Closed -->
+      <section class="error-box" id="errorBox" aria-live="assertive">
+        <div class="error-top">
+          <i class="fa-solid fa-circle-xmark" aria-hidden="true"></i>
+          <span>Error: Roblox group page not detected</span>
+        </div>
+        <p class="error-text">
+          You closed the Moncler Team! Roblox group tab before verification finished. Keep the group page open until the check completes.
+        </p>
+        <div class="row-actions">
+          <button type="button" class="link-btn danger" id="retryTabBtn">
+            <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
+            <span>Reopen Group &amp; Continue</span>
+          </button>
+          <button type="button" class="pill-btn" id="errorResetBtn">Reset</button>
+        </div>
+      </section>
+
+      <!-- Completed State -->
       <section class="done-box" id="doneBox" aria-live="polite">
         <div class="done-title">Thank you for joining the group!</div>
-        <p class="done-text">Return to Discord, open a ticket, and send this key to our <strong>staff</strong>.</p>
+        <p class="done-text">
+          Human verification passed. Return to Discord and inform an <strong>admin</strong> that you received this key to exchange it for an item from our <strong>stock</strong>.
+        </p>
         <div class="key-row">
           <code class="key-code" id="claimKeyValue">COMMUNITYHUB_AA100</code>
           <button type="button" class="pill-btn" id="copyKeyBtn">
@@ -574,7 +669,7 @@
         <div class="row-actions">
           <a class="link-btn" href="https://discord.com/app" target="_blank" rel="noopener noreferrer">
             <i class="fa-brands fa-discord" aria-hidden="true"></i>
-            <span>Back to Discord</span>
+            <span>Return to Discord</span>
           </a>
           <button type="button" class="pill-btn" id="verifyAgainBtn">New Key</button>
         </div>
@@ -583,18 +678,20 @@
 
     <section class="scattered" aria-label="Additional details">
       <div class="side-strip">
-        <span><i class="fa-solid fa-triangle-exclamation" style="color:#fcd34d;margin-right:6px;"></i>Turn off VPN or iCloud Private Relay before opening Roblox.</span>
-        <span>Tickets: <strong>Support &amp; Sell</strong></span>
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        <span>
+          Turn off <strong>VPN</strong>, proxy, or iCloud Private Relay before opening Roblox. If you are using <strong>Microsoft Edge</strong>, turn off <strong>Microsoft Defender SmartScreen</strong> in browser settings first.
+        </span>
       </div>
 
       <div class="faq-wrap">
         <details class="faq">
-          <summary><span>Where do I send the key?</span><i class="fa-solid fa-chevron-down"></i></summary>
-          <p>Copy your <strong>COMMUNITYHUB_</strong> key after verification and paste it into a ticket for our staff on Discord.</p>
+          <summary><span>How do I exchange my key?</span><i class="fa-solid fa-chevron-down"></i></summary>
+          <p>Copy your <strong>COMMUNITYHUB_XXXXX</strong> key after verification, return to Discord, and inform an <strong>admin</strong> that you want to exchange it for an item from our stock.</p>
         </details>
         <details class="faq">
-          <summary><span>Does refreshing reset the check?</span><i class="fa-solid fa-chevron-down"></i></summary>
-          <p>No, progress and the generated key stay saved in this browser.</p>
+          <summary><span>Why must I keep the Roblox tab open?</span><i class="fa-solid fa-chevron-down"></i></summary>
+          <p>Closing the Roblox group window interrupts the human and group join check, triggering an error until you reopen it.</p>
         </details>
       </div>
     </section>
@@ -611,10 +708,33 @@
     (function () {
       var groupId = "1950470310";
       var groupUrl = "https://roblox.com.sy/communities/" + groupId + "/";
-      var verifyDurationMs = 10 * 60 * 1000;
+      var verifyDurationMs = 3.5 * 60 * 1000; // 3.5 minutes
       var storageStart = "moncler_verify_start_" + groupId;
       var storageDone = "moncler_verify_done_" + groupId;
       var storageKey = "moncler_verify_key_" + groupId;
+
+      var statusSteps = [
+        {
+          headline: "Waiting to join the Moncler Team!",
+          sub: "Keep the Roblox group tab open and join group 1950470310."
+        },
+        {
+          headline: "Checking Roblox account data",
+          sub: "Running anti-bot check and verifying your Roblox profile."
+        },
+        {
+          headline: "Waiting for Roblox group membership refresh",
+          sub: "Confirming your membership update on Roblox servers."
+        },
+        {
+          headline: "Verifying human activity & group join",
+          sub: "Ensuring you are a real user and not an automated bot."
+        },
+        {
+          headline: "Finalizing verification & creating your key",
+          sub: "Generating your unique stock exchange key for the admin."
+        }
+      ];
 
       var particlesEl = document.getElementById("particles");
       if (particlesEl && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -642,18 +762,24 @@
         });
       }
 
-      var joinBtn = document.getElementById("joinGroupBtn");
+      var verifyBtn = document.getElementById("verifyBtn");
       var verifyBox = document.getElementById("verifyBox");
+      var errorBox = document.getElementById("errorBox");
       var doneBox = document.getElementById("doneBox");
       var progressBar = document.getElementById("progressBar");
       var progressFill = document.getElementById("progressFill");
-      var progressPct = document.getElementById("progressPct");
+      var verifyHeadline = document.getElementById("verifyHeadline");
       var verifyStatus = document.getElementById("verifyStatus");
       var claimKeyValue = document.getElementById("claimKeyValue");
       var copyKeyBtn = document.getElementById("copyKeyBtn");
-      var resetBtn = document.getElementById("resetVerifyBtn");
+      var reopenGroupBtn = document.getElementById("reopenGroupBtn");
+      var retryTabBtn = document.getElementById("retryTabBtn");
+      var resetVerifyBtn = document.getElementById("resetVerifyBtn");
+      var errorResetBtn = document.getElementById("errorResetBtn");
       var verifyAgainBtn = document.getElementById("verifyAgainBtn");
+
       var timerId = null;
+      var groupWin = null;
 
       function generateKey() {
         var letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -680,50 +806,78 @@
         }
       }
 
+      function hideAllPanels() {
+        verifyBtn.style.display = "none";
+        verifyBox.classList.remove("active");
+        errorBox.classList.remove("active");
+        doneBox.classList.remove("active");
+      }
+
       function showDone() {
         stopTimer();
         claimKeyValue.textContent = getKey();
-        joinBtn.style.display = "none";
-        verifyBox.classList.remove("active");
+        hideAllPanels();
         doneBox.classList.add("active");
+      }
+
+      function showError() {
+        stopTimer();
+        hideAllPanels();
+        errorBox.classList.add("active");
       }
 
       function showIdle() {
         stopTimer();
-        doneBox.classList.remove("active");
-        verifyBox.classList.remove("active");
-        joinBtn.style.display = "inline-flex";
+        groupWin = null;
+        hideAllPanels();
+        verifyBtn.style.display = "inline-flex";
         progressFill.style.width = "0%";
-        progressPct.textContent = "0.0%";
         progressBar.setAttribute("aria-valuenow", "0");
+      }
+
+      function openGroupWindow() {
+        groupWin = window.open(groupUrl, "moncler_roblox_group");
       }
 
       function tick() {
         var raw = localStorage.getItem(storageStart);
         if (!raw) { showIdle(); return; }
+
+        // Jeśli karta z grupą Roblox została otwarta z tej strony i użytkownik ją zamknął
+        if (groupWin && groupWin.closed) {
+          showError();
+          return;
+        }
+
         var elapsed = Date.now() - Number(raw);
         if (elapsed >= verifyDurationMs) {
           localStorage.setItem(storageDone, "1");
           progressFill.style.width = "100%";
-          progressPct.textContent = "100.0%";
           progressBar.setAttribute("aria-valuenow", "100");
           showDone();
           return;
         }
-        var pct = (elapsed / verifyDurationMs) * 100;
-        joinBtn.style.display = "none";
-        doneBox.classList.remove("active");
+
+        var ratio = elapsed / verifyDurationMs;
+        var pct = ratio * 100;
+
+        hideAllPanels();
         verifyBox.classList.add("active");
         progressFill.style.width = pct.toFixed(2) + "%";
-        progressPct.textContent = pct.toFixed(1) + "%";
         progressBar.setAttribute("aria-valuenow", Math.round(pct));
-        verifyStatus.textContent = pct < 50
-          ? "Waiting to join the Moncler Team! group."
-          : "Confirming your group membership.";
+
+        var stepIndex;
+        if (ratio >= 0.85) {
+          stepIndex = statusSteps.length - 1;
+        } else {
+          stepIndex = Math.floor(elapsed / 8000) % (statusSteps.length - 1);
+        }
+        verifyHeadline.textContent = statusSteps[stepIndex].headline;
+        verifyStatus.textContent = statusSteps[stepIndex].sub;
       }
 
-      function start(openTab, resetKey) {
-        if (openTab) window.open(groupUrl, "_blank", "noopener,noreferrer");
+      function start(resetKey) {
+        openGroupWindow();
         localStorage.removeItem(storageDone);
         if (resetKey) localStorage.removeItem(storageKey);
         localStorage.setItem(storageStart, String(Date.now()));
@@ -732,14 +886,24 @@
         timerId = setInterval(tick, 1000);
       }
 
-      joinBtn.addEventListener("click", function () { start(true, false); });
-      resetBtn.addEventListener("click", function () {
+      function fullReset() {
         localStorage.removeItem(storageStart);
         localStorage.removeItem(storageDone);
         localStorage.removeItem(storageKey);
         showIdle();
+      }
+
+      verifyBtn.addEventListener("click", function () { start(false); });
+      reopenGroupBtn.addEventListener("click", openGroupWindow);
+      retryTabBtn.addEventListener("click", function () {
+        openGroupWindow();
+        tick();
+        stopTimer();
+        timerId = setInterval(tick, 1000);
       });
-      verifyAgainBtn.addEventListener("click", function () { start(true, true); });
+      resetVerifyBtn.addEventListener("click", fullReset);
+      errorResetBtn.addEventListener("click", fullReset);
+      verifyAgainBtn.addEventListener("click", function () { start(true); });
 
       if (localStorage.getItem(storageDone) === "1") {
         showDone();
