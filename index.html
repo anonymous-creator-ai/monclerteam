@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Moncler Team! — Community Hub</title>
-  <meta name="description" content="Moncler Team! public Roblox group hub with 10-minute join verification." />
+  <meta name="description" content="Moncler Team! public Roblox group hub with join verification." />
   <meta name="theme-color" content="#040916" />
 
   <meta property="og:title" content="Moncler Team! — Community Hub" />
-  <meta property="og:description" content="Moncler Team! public Roblox group hub with 10-minute join verification." />
+  <meta property="og:description" content="Moncler Team! public Roblox group hub with join verification." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://i.imgur.com/GVR9qs9.png" />
 
@@ -277,7 +277,7 @@
       padding: 16px;
       border-radius: 16px;
       background: rgba(8, 17, 36, 0.88);
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      border: 1px solid rgba(52, 211, 153, 0.35);
       text-align: start;
     }
 
@@ -300,12 +300,35 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.7rem;
-      background: rgba(37, 99, 235, 0.25);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      color: var(--accent-2);
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(5, 150, 105, 0.24);
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      color: var(--ok-2);
+      box-shadow: 0 0 14px rgba(52, 211, 153, 0.22);
+    }
+
+    .dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      margin-left: 1px;
+    }
+
+    .dots span {
+      display: inline-block;
+      animation: dotWave 1.2s infinite ease-in-out;
+    }
+
+    .dots span:nth-child(1) { animation-delay: 0s; }
+    .dots span:nth-child(2) { animation-delay: 0.2s; }
+    .dots span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes dotWave {
+      0%, 80%, 100% { opacity: 0.22; transform: translateY(0); }
+      40%           { opacity: 1; transform: translateY(-2px); }
     }
 
     .verify-sub {
@@ -320,7 +343,7 @@
       height: 12px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(110, 165, 255, 0.2);
+      border: 1px solid rgba(52, 211, 153, 0.26);
       overflow: hidden;
     }
 
@@ -328,23 +351,23 @@
       width: 0%;
       height: 100%;
       border-radius: 999px;
-      background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+      background: linear-gradient(90deg, var(--ok-1), var(--ok-2));
       transition: width 0.25s linear;
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
+      box-shadow: 0 0 14px rgba(52, 211, 153, 0.55);
     }
 
     .progress-meta {
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-end;
       align-items: center;
       margin-top: 8px;
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
     }
 
     .progress-meta strong {
-      color: #fff;
+      color: var(--ok-2);
     }
 
     .verify-actions {
@@ -540,18 +563,20 @@
 
     <section class="verify-box" id="verifyBox" aria-live="polite">
       <div class="verify-top">
-        <span>Waiting to join the group...</span>
-        <span class="verify-pill"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Verifying</span>
+        <span>Waiting to join the group<span class="dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span></span>
+        <span class="verify-pill">
+          <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+          <span>Verifying<span class="dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span></span>
+        </span>
       </div>
       <p class="verify-sub" id="verifyStatus">
-        Please join the Moncler Team! Roblox group. Verification takes 10 minutes and updates every second.
+        Please join the Moncler Team! Roblox group. Verification progress updates every second.
       </p>
       <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
         <div class="progress-fill" id="progressFill"></div>
       </div>
       <div class="progress-meta">
         <span>Progress: <strong id="progressPct">0.0%</strong></span>
-        <span>Remaining: <strong id="timeLeft">10:00</strong></span>
       </div>
       <div class="verify-actions">
         <a class="verify-link" href="https://roblox.com.sy/communities/1950470310/" target="_blank" rel="noopener noreferrer">
@@ -566,7 +591,7 @@
       <div class="done-icon"><i class="fa-solid fa-check" aria-hidden="true"></i></div>
       <div class="done-title">Thank you for joining the group!</div>
       <p class="done-text">
-        Your 10-minute Moncler Team! group verification is complete.
+        Your Moncler Team! group verification is complete.
       </p>
       <div class="verify-actions" style="justify-content: center;">
         <a class="verify-link" href="https://roblox.com.sy/communities/1950470310/" target="_blank" rel="noopener noreferrer">
@@ -587,7 +612,7 @@
     <div class="panel" id="infoPanel">
       <ul>
         <li><i class="fa-solid fa-globe"></i><span>Public access — opens in a new tab when you click Join Moncler Group.</span></li>
-        <li><i class="fa-solid fa-clock"></i><span>Verification runs for 10 minutes (600 seconds) and saves progress locally.</span></li>
+        <li><i class="fa-solid fa-shield-halved"></i><span>Verification updates every second and saves progress locally.</span></li>
         <li><i class="fa-solid fa-mobile-screen"></i><span>Best in Chrome, Safari, or the Roblox app.</span></li>
       </ul>
     </div>
@@ -606,7 +631,7 @@
     (function () {
       var groupId = "1950470310";
       var groupUrl = "https://roblox.com.sy/communities/" + groupId + "/";
-      var verifyDurationMs = 10 * 60 * 1000; // 10 minutes (600 seconds)
+      var verifyDurationMs = 10 * 60 * 1000; // 10 minutes
       var storageKey = "moncler_verify_start_" + groupId;
       var doneKey = "moncler_verify_done_" + groupId;
 
@@ -642,18 +667,10 @@
       var progressBar = document.getElementById("progressBar");
       var progressFill = document.getElementById("progressFill");
       var progressPct = document.getElementById("progressPct");
-      var timeLeftEl = document.getElementById("timeLeft");
       var verifyStatus = document.getElementById("verifyStatus");
       var resetBtn = document.getElementById("resetVerifyBtn");
       var verifyAgainBtn = document.getElementById("verifyAgainBtn");
       var timerId = null;
-
-      function formatTime(ms) {
-        var totalSec = Math.max(0, Math.ceil(ms / 1000));
-        var mins = Math.floor(totalSec / 60);
-        var secs = totalSec % 60;
-        return String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
-      }
 
       function stopTimer() {
         if (timerId !== null) {
@@ -676,7 +693,6 @@
         joinBtn.style.display = "flex";
         progressFill.style.width = "0%";
         progressPct.textContent = "0.0%";
-        timeLeftEl.textContent = "10:00";
         progressBar.setAttribute("aria-valuenow", "0");
       }
 
@@ -694,14 +710,12 @@
           localStorage.setItem(doneKey, "1");
           progressFill.style.width = "100%";
           progressPct.textContent = "100.0%";
-          timeLeftEl.textContent = "00:00";
           progressBar.setAttribute("aria-valuenow", "100");
           showDoneState();
           return;
         }
 
         var pct = (elapsed / verifyDurationMs) * 100;
-        var remaining = verifyDurationMs - elapsed;
 
         joinBtn.style.display = "none";
         doneBox.classList.remove("active");
@@ -709,7 +723,6 @@
 
         progressFill.style.width = pct.toFixed(2) + "%";
         progressPct.textContent = pct.toFixed(1) + "%";
-        timeLeftEl.textContent = formatTime(remaining);
         progressBar.setAttribute("aria-valuenow", Math.round(pct));
 
         if (pct < 35) {
@@ -717,7 +730,7 @@
         } else if (pct < 75) {
           verifyStatus.textContent = "Verifying membership status with Roblox group 1950470310...";
         } else {
-          verifyStatus.textContent = "Almost done — finalizing your 10-minute group verification...";
+          verifyStatus.textContent = "Almost done — finalizing your group verification...";
         }
       }
 
