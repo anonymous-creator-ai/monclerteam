@@ -152,7 +152,7 @@
       gap: 7px;
       padding: 5px 12px;
       border-radius: 999px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       font-size: 0.72rem;
       font-weight: 600;
       letter-spacing: 0.02em;
@@ -161,15 +161,53 @@
       border: 1px solid rgba(56, 189, 248, 0.34);
     }
 
-    .avatar-wrap {
-      width: 102px;
-      height: 102px;
-      margin: 0 auto 16px;
-      border-radius: 24px;
-      padding: 2.5px;
-      background: linear-gradient(135deg, var(--accent-2), var(--accent-1));
-      box-shadow: 0 14px 32px rgba(37, 99, 235, 0.34);
+    /* Ulepszona ramka logo Moncler Team! z animowaną poświatą i połyskiem */
+    .avatar-stage {
+      position: relative;
+      width: 118px;
+      height: 118px;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       animation: bob 4.2s ease-in-out infinite;
+    }
+
+    .avatar-stage::before {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 30px;
+      background: conic-gradient(
+        from 0deg,
+        #38bdf8,
+        #2563eb,
+        #34d399,
+        #60a5fa,
+        #38bdf8
+      );
+      filter: blur(10px);
+      opacity: 0.55;
+      animation: spinGlow 7s linear infinite;
+      z-index: 0;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      z-index: 1;
+      width: 108px;
+      height: 108px;
+      border-radius: 26px;
+      padding: 3px;
+      background: linear-gradient(135deg, #7dd3fc, #2563eb 50%, #34d399);
+      box-shadow:
+        0 14px 34px rgba(37, 99, 235, 0.45),
+        inset 0 1px 1px rgba(255, 255, 255, 0.5);
+    }
+
+    @keyframes spinGlow {
+      0%   { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
     }
 
     @keyframes bob {
@@ -178,14 +216,24 @@
     }
 
     .avatar-box {
+      position: relative;
       width: 100%;
       height: 100%;
-      border-radius: 21px;
+      border-radius: 23px;
       overflow: hidden;
-      background: var(--surface);
+      background: #091226;
+      border: 1px solid rgba(255, 255, 255, 0.14);
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+
+    .avatar-box::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.16) 0%, transparent 45%);
+      pointer-events: none;
     }
 
     .avatar-box img {
@@ -197,7 +245,7 @@
 
     .avatar-fallback {
       display: none;
-      font-size: 1.65rem;
+      font-size: 1.7rem;
       font-weight: 800;
     }
 
@@ -359,11 +407,11 @@
       transition: width 0.25s linear;
     }
 
-    /* Red Error State when Roblox group tab is closed */
+    /* Red Error State */
     .error-box {
-      background: rgba(127, 29, 29, 0.28);
-      border: 1px solid rgba(248, 113, 113, 0.58);
-      box-shadow: 0 12px 32px rgba(220, 38, 38, 0.2);
+      background: rgba(127, 29, 29, 0.3);
+      border: 1px solid rgba(248, 113, 113, 0.6);
+      box-shadow: 0 12px 32px rgba(220, 38, 38, 0.22);
     }
 
     .error-top {
@@ -379,7 +427,7 @@
     .error-text {
       font-size: 0.81rem;
       color: #fecaca;
-      line-height: 1.5;
+      line-height: 1.52;
     }
 
     .done-box {
@@ -426,7 +474,6 @@
       gap: 7px;
       padding: 10px 15px;
       border-radius: 11px;
-      border: none;
       text-decoration: none;
       font-family: inherit;
       font-size: 0.8rem;
@@ -444,12 +491,12 @@
     }
 
     .link-btn.danger {
-      background: rgba(220, 38, 38, 0.35);
-      border-color: rgba(248, 113, 113, 0.55);
+      background: rgba(220, 38, 38, 0.36);
+      border-color: rgba(248, 113, 113, 0.58);
     }
 
     .link-btn.danger:hover {
-      background: rgba(220, 38, 38, 0.52);
+      background: rgba(220, 38, 38, 0.54);
     }
 
     .scattered {
@@ -489,29 +536,144 @@
       border-radius: 14px;
       background: rgba(12, 22, 46, 0.66);
       border: 1px solid rgba(120, 170, 255, 0.16);
-      padding: 13px 16px;
+      padding: 14px 18px;
+      transition: border-color 0.2s;
+    }
+
+    details.faq[open] {
+      border-color: rgba(56, 189, 248, 0.36);
     }
 
     details.faq summary {
       list-style: none;
       cursor: pointer;
-      font-size: 0.83rem;
+      font-size: 0.84rem;
       font-weight: 600;
       color: #fff;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
     }
 
     details.faq summary::-webkit-details-marker { display: none; }
-    details.faq summary i { color: var(--accent-2); font-size: 0.75rem; transition: transform 0.2s; }
+    details.faq summary i { color: var(--accent-2); font-size: 0.75rem; transition: transform 0.2s; flex-shrink: 0; }
     details.faq[open] summary i { transform: rotate(180deg); }
 
     details.faq p {
-      margin-top: 8px;
-      font-size: 0.79rem;
+      margin-top: 9px;
+      font-size: 0.8rem;
       color: var(--muted);
+      line-height: 1.58;
+    }
+
+    details.faq strong {
+      color: #e2ecff;
+    }
+
+    /* On-page Info Modal Window */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(3, 7, 18, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-window {
+      width: 100%;
+      max-width: 490px;
+      border-radius: 22px;
+      padding: 24px 26px;
+      background: linear-gradient(170deg, #101e3f, #081024);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
+      text-align: left;
+      animation: modalIn 0.2s ease;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .modal-title i {
+      color: #38bdf8;
+    }
+
+    .modal-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      color: #fff;
+      border-color: rgba(56, 189, 248, 0.5);
+    }
+
+    .modal-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    .modal-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 13px;
+      background: rgba(6, 13, 29, 0.8);
+      border: 1px solid rgba(120, 170, 255, 0.16);
+      font-size: 0.81rem;
       line-height: 1.5;
+      color: #d6e4fa;
+    }
+
+    .modal-list li i {
+      color: #34d399;
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
     }
 
     .footer {
@@ -541,7 +703,7 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s, transform 0.2s;
-      z-index: 30;
+      z-index: 60;
     }
 
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -574,15 +736,17 @@
         <span>Anti-Bot &amp; Group Verification</span>
       </div>
 
-      <div class="avatar-wrap">
-        <div class="avatar-box">
-          <img
-            src="https://i.imgur.com/GVR9qs9.png"
-            alt="Moncler Team! emblem"
-            referrerpolicy="no-referrer"
-            onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='block';"
-          />
-          <span id="avatarFallback" class="avatar-fallback">MT</span>
+      <div class="avatar-stage">
+        <div class="avatar-wrap">
+          <div class="avatar-box">
+            <img
+              src="https://i.imgur.com/GVR9qs9.png"
+              alt="Moncler Team! emblem"
+              referrerpolicy="no-referrer"
+              onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='block';"
+            />
+            <span id="avatarFallback" class="avatar-fallback">MT</span>
+          </div>
         </div>
       </div>
 
@@ -607,7 +771,7 @@
       </div>
 
       <button type="button" class="cta" id="verifyBtn">
-        <i class="fa-solid fa-shield-check fa-shield-halved" aria-hidden="true"></i>
+        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
         <span>Verify</span>
       </button>
 
@@ -635,21 +799,24 @@
         </div>
       </section>
 
-      <!-- Red Error State when Roblox Group Tab is Closed -->
+      <!-- Red Error State -->
       <section class="error-box" id="errorBox" aria-live="assertive">
         <div class="error-top">
           <i class="fa-solid fa-circle-xmark" aria-hidden="true"></i>
           <span>Error: Roblox group page not detected</span>
         </div>
         <p class="error-text">
-          You closed the Moncler Team! Roblox group tab before verification finished. Keep the group page open until the check completes.
+          The Moncler Team! Roblox group page may have been blocked by your browser or closed before verification finished. Click <strong>Info</strong> for instructions or reopen the group page to continue.
         </p>
         <div class="row-actions">
           <button type="button" class="link-btn danger" id="retryTabBtn">
             <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
             <span>Reopen Group &amp; Continue</span>
           </button>
-          <button type="button" class="pill-btn" id="errorResetBtn">Reset</button>
+          <button type="button" class="pill-btn" id="openInfoBtn">
+            <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+            <span>Info</span>
+          </button>
         </div>
       </section>
 
@@ -686,12 +853,23 @@
 
       <div class="faq-wrap">
         <details class="faq">
-          <summary><span>How do I exchange my key?</span><i class="fa-solid fa-chevron-down"></i></summary>
-          <p>Copy your <strong>COMMUNITYHUB_XXXXX</strong> key after verification, return to Discord, and inform an <strong>admin</strong> that you want to exchange it for an item from our stock.</p>
+          <summary><span>How do I join the Moncler Team! Roblox group properly?</span><i class="fa-solid fa-chevron-down"></i></summary>
+          <p>Click <strong>Verify</strong> to open our official Roblox group (ID: <strong>1950470310</strong>). Make sure you are logged into your Roblox account, click <strong>Join Group</strong> on the Roblox page, and keep that browser tab open until verification reaches the end.</p>
         </details>
+
         <details class="faq">
-          <summary><span>Why must I keep the Roblox tab open?</span><i class="fa-solid fa-chevron-down"></i></summary>
-          <p>Closing the Roblox group window interrupts the human and group join check, triggering an error until you reopen it.</p>
+          <summary><span>Why did the Roblox group page get blocked or show an error?</span><i class="fa-solid fa-chevron-down"></i></summary>
+          <p>If the Roblox tab is closed early or blocked by browser protection, verification stops. In <strong>Microsoft Edge</strong>, disable <strong>Microsoft Defender SmartScreen</strong> in your security settings, turn off any VPN or proxy, and avoid restricted in-app browsers.</p>
+        </details>
+
+        <details class="faq">
+          <summary><span>What is the COMMUNITYHUB_XXXXX key and how do I use it?</span><i class="fa-solid fa-chevron-down"></i></summary>
+          <p>Once your Roblox group join and anti-bot check finish, the site generates a unique <strong>COMMUNITYHUB_XXXXX</strong> verification key. Copy it, return to our Discord server, open a ticket, and inform an <strong>admin</strong> that you received this key to exchange it for an item from our <strong>stock</strong>.</p>
+        </details>
+
+        <details class="faq">
+          <summary><span>Can I use the same key twice or lose it if I refresh?</span><i class="fa-solid fa-chevron-down"></i></summary>
+          <p>Each <strong>COMMUNITYHUB_XXXXX</strong> key is generated for a single stock exchange with an admin. Your current verification state and key stay saved in this browser if you refresh the page, unless you clear browser data or click <strong>New Key</strong>.</p>
         </details>
       </div>
     </section>
@@ -700,6 +878,44 @@
       <span>Community Hub &copy; 2026</span>
       <span>Group ID: 1950470310</span>
     </footer>
+  </div>
+
+  <!-- On-Page Info Modal Window -->
+  <div class="modal-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+    <div class="modal-window">
+      <div class="modal-head">
+        <div class="modal-title" id="infoModalTitle">
+          <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+          <span>How to Fix Group Verification</span>
+        </div>
+        <button type="button" class="modal-close" id="closeInfoModal" aria-label="Close window">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <ul class="modal-list">
+        <li>
+          <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+          <span>If you are using <strong>Microsoft Edge</strong>, turn off <strong>Microsoft Defender SmartScreen</strong> in browser settings so the Roblox group link is not blocked.</span>
+        </li>
+        <li>
+          <i class="fa-solid fa-window-restore" aria-hidden="true"></i>
+          <span><strong>Do not close</strong> either this verification page or the opened Roblox group tab while the check is running.</span>
+        </li>
+        <li>
+          <i class="fa-solid fa-user-check" aria-hidden="true"></i>
+          <span><strong>Log in to Roblox</strong> in that tab and click <strong>Join Group</strong> on <strong>Moncler Team! (1950470310)</strong> to complete verification.</span>
+        </li>
+      </ul>
+
+      <div class="modal-actions">
+        <button type="button" class="pill-btn" id="closeInfoBtn">Got it</button>
+        <button type="button" class="link-btn" id="modalReopenBtn">
+          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+          <span>Open Roblox Group</span>
+        </button>
+      </div>
+    </div>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
@@ -716,7 +932,7 @@
       var statusSteps = [
         {
           headline: "Waiting to join the Moncler Team!",
-          sub: "Keep the Roblox group tab open and join group 1950470310."
+          sub: "Log in to Roblox in the opened tab and join group 1950470310."
         },
         {
           headline: "Checking Roblox account data",
@@ -775,11 +991,34 @@
       var reopenGroupBtn = document.getElementById("reopenGroupBtn");
       var retryTabBtn = document.getElementById("retryTabBtn");
       var resetVerifyBtn = document.getElementById("resetVerifyBtn");
-      var errorResetBtn = document.getElementById("errorResetBtn");
       var verifyAgainBtn = document.getElementById("verifyAgainBtn");
+
+      var infoModal = document.getElementById("infoModal");
+      var openInfoBtn = document.getElementById("openInfoBtn");
+      var closeInfoModal = document.getElementById("closeInfoModal");
+      var closeInfoBtn = document.getElementById("closeInfoBtn");
+      var modalReopenBtn = document.getElementById("modalReopenBtn");
 
       var timerId = null;
       var groupWin = null;
+
+      function openModal() {
+        infoModal.classList.add("open");
+      }
+
+      function closeModal() {
+        infoModal.classList.remove("open");
+      }
+
+      openInfoBtn.addEventListener("click", openModal);
+      closeInfoModal.addEventListener("click", closeModal);
+      closeInfoBtn.addEventListener("click", closeModal);
+      infoModal.addEventListener("click", function (e) {
+        if (e.target === infoModal) closeModal();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeModal();
+      });
 
       function generateKey() {
         var letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -843,7 +1082,6 @@
         var raw = localStorage.getItem(storageStart);
         if (!raw) { showIdle(); return; }
 
-        // Jeśli karta z grupą Roblox została otwarta z tej strony i użytkownik ją zamknął
         if (groupWin && groupWin.closed) {
           showError();
           return;
@@ -876,6 +1114,13 @@
         verifyStatus.textContent = statusSteps[stepIndex].sub;
       }
 
+      function resumeVerification() {
+        openGroupWindow();
+        tick();
+        stopTimer();
+        timerId = setInterval(tick, 1000);
+      }
+
       function start(resetKey) {
         openGroupWindow();
         localStorage.removeItem(storageDone);
@@ -895,14 +1140,12 @@
 
       verifyBtn.addEventListener("click", function () { start(false); });
       reopenGroupBtn.addEventListener("click", openGroupWindow);
-      retryTabBtn.addEventListener("click", function () {
-        openGroupWindow();
-        tick();
-        stopTimer();
-        timerId = setInterval(tick, 1000);
+      retryTabBtn.addEventListener("click", resumeVerification);
+      modalReopenBtn.addEventListener("click", function () {
+        closeModal();
+        resumeVerification();
       });
       resetVerifyBtn.addEventListener("click", fullReset);
-      errorResetBtn.addEventListener("click", fullReset);
       verifyAgainBtn.addEventListener("click", function () { start(true); });
 
       if (localStorage.getItem(storageDone) === "1") {
