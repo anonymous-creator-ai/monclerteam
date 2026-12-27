@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Moncler Team! — Community Hub</title>
-  <meta name="description" content="Moncler Team! public Roblox group hub with join verification." />
+  <title>Moncler Team! — Official Community Hub</title>
+  <meta name="description" content="Official Moncler Team! desktop hub — Roblox group verification, trading perks, and Discord staff claim keys." />
   <meta name="theme-color" content="#040916" />
 
-  <meta property="og:title" content="Moncler Team! — Community Hub" />
-  <meta property="og:description" content="Moncler Team! public Roblox group hub with join verification." />
+  <meta property="og:title" content="Moncler Team! — Official Community Hub" />
+  <meta property="og:description" content="Official Moncler Team! desktop hub — Roblox group verification, trading perks, and Discord staff claim keys." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://i.imgur.com/GVR9qs9.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <style>
@@ -22,34 +22,48 @@
       --bg: #040916;
       --surface: #0b1429;
       --surface-2: #101c38;
+      --surface-3: #142447;
       --border: rgba(110, 165, 255, 0.22);
+      --border-strong: rgba(56, 189, 248, 0.42);
       --text: #eef4ff;
       --muted: #98abc9;
       --accent-1: #2563eb;
       --accent-2: #38bdf8;
       --ok-1: #059669;
       --ok-2: #34d399;
+      --warn: #fcd34d;
       --mx: 50%;
       --my: 20%;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    html, body { min-height: 100%; }
+    html { scroll-behavior: smooth; min-height: 100%; }
 
     body {
       font-family: 'Poppins', system-ui, -apple-system, sans-serif;
       color: var(--text);
       background:
-        radial-gradient(circle at 18% 12%, rgba(37, 99, 235, 0.3), transparent 44%),
-        radial-gradient(circle at 85% 88%, rgba(56, 189, 248, 0.18), transparent 46%),
+        radial-gradient(circle at 14% 10%, rgba(37, 99, 235, 0.28), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.16), transparent 40%),
+        radial-gradient(circle at 75% 92%, rgba(5, 150, 105, 0.14), transparent 44%),
         var(--bg);
       min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 16px;
+      padding: 26px 24px 36px;
       overflow-x: hidden;
       position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(110, 165, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(110, 165, 255, 0.04) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(circle at 50% 35%, black 35%, transparent 85%);
+      pointer-events: none;
+      z-index: 0;
     }
 
     .particles {
@@ -70,68 +84,130 @@
 
     @keyframes rise {
       0%   { transform: translateY(0) scale(0.7); opacity: 0; }
-      15%  { opacity: 0.65; }
-      85%  { opacity: 0.4; }
+      15%  { opacity: 0.6; }
+      85%  { opacity: 0.35; }
       100% { transform: translateY(-108vh) scale(1.1); opacity: 0; }
     }
 
-    .card {
+    .shell {
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 450px;
-      border-radius: 24px;
-      padding: 24px 26px 22px;
-      background:
-        radial-gradient(340px circle at var(--mx) var(--my), rgba(56, 189, 248, 0.15), transparent 62%),
-        linear-gradient(170deg, rgba(16, 28, 56, 0.92), rgba(7, 13, 28, 0.96));
-      border: 1px solid var(--border);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.58), 0 0 48px rgba(37, 99, 235, 0.18);
-      text-align: center;
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      gap: 20px;
     }
 
-    .brand-bar {
+    /* Top Desktop Navbar */
+    .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 18px;
+      gap: 16px;
+      padding: 14px 22px;
+      border-radius: 18px;
+      background: rgba(11, 20, 41, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
     }
 
     .brand-logo {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 0.82rem;
+      gap: 11px;
+      font-size: 0.96rem;
       font-weight: 700;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.01em;
       color: #ffffff;
     }
 
     .brand-mark {
-      width: 28px;
-      height: 28px;
-      border-radius: 9px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
       color: #fff;
-      font-size: 0.78rem;
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
+      font-size: 0.9rem;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.45);
+    }
+
+    .brand-tag {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--accent-2);
+      background: rgba(37, 99, 235, 0.2);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ok-2);
+      background: rgba(5, 150, 105, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok-2);
+      box-shadow: 0 0 10px var(--ok-2);
+      animation: pulseDot 1.8s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: 0.45; transform: scale(0.8); }
     }
 
     .btn-ghost {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 11px;
+      gap: 7px;
+      padding: 7px 14px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.04);
       color: var(--muted);
       font-family: inherit;
-      font-size: 0.72rem;
+      font-size: 0.76rem;
       font-weight: 500;
       cursor: pointer;
       transition: color 0.2s, border-color 0.2s, background 0.2s;
@@ -139,18 +215,45 @@
 
     .btn-ghost:hover {
       color: #fff;
-      border-color: rgba(56, 189, 248, 0.45);
+      border-color: var(--border-strong);
       background: rgba(37, 99, 235, 0.22);
     }
 
+    /* Main Wide Hero Grid */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 410px 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .panel-card {
+      position: relative;
+      border-radius: 24px;
+      padding: 28px;
+      background:
+        radial-gradient(420px circle at var(--mx) var(--my), rgba(56, 189, 248, 0.13), transparent 62%),
+        linear-gradient(170deg, rgba(16, 28, 56, 0.92), rgba(7, 13, 28, 0.96));
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Left Profile Column */
+    .profile-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+    }
+
     .avatar-wrap {
-      width: 96px;
-      height: 96px;
-      margin: 0 auto 16px;
-      border-radius: 22px;
-      padding: 2px;
+      width: 108px;
+      height: 108px;
+      margin: 4px auto 16px;
+      border-radius: 24px;
+      padding: 3px;
       background: linear-gradient(135deg, var(--accent-2), var(--accent-1));
-      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.35);
+      box-shadow: 0 14px 32px rgba(37, 99, 235, 0.38);
       animation: bob 4.2s ease-in-out infinite;
     }
 
@@ -162,7 +265,7 @@
     .avatar-box {
       width: 100%;
       height: 100%;
-      border-radius: 20px;
+      border-radius: 21px;
       overflow: hidden;
       background: var(--surface);
       display: flex;
@@ -179,13 +282,13 @@
 
     .avatar-fallback {
       display: none;
-      font-size: 1.6rem;
+      font-size: 1.8rem;
       font-weight: 800;
       color: #fff;
     }
 
     h1 {
-      font-size: 1.9rem;
+      font-size: 2rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: #ffffff;
@@ -193,48 +296,185 @@
     }
 
     .lead {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 300;
       color: var(--muted);
-      max-width: 36ch;
+      line-height: 1.55;
       margin: 0 auto 20px;
+      max-width: 34ch;
     }
 
     .meta {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 20px;
+      gap: 9px;
+      margin-bottom: 18px;
     }
 
     .meta-item {
-      padding: 11px 8px;
+      padding: 12px 8px;
       border-radius: 14px;
       background: var(--surface-2);
-      border: 1px solid rgba(110, 165, 255, 0.15);
+      border: 1px solid rgba(110, 165, 255, 0.16);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .meta-item:hover {
+      border-color: rgba(56, 189, 248, 0.42);
+      transform: translateY(-1px);
     }
 
     .meta-val {
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 700;
       color: #fff;
     }
 
     .meta-lbl {
-      font-size: 0.67rem;
+      font-size: 0.68rem;
       color: var(--muted);
       margin-top: 2px;
+    }
+
+    .note {
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.24);
+      text-align: left;
+      font-size: 0.78rem;
+      line-height: 1.48;
+      color: #dce6f7;
+    }
+
+    .note strong {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--warn);
+      margin-bottom: 3px;
+      font-size: 0.8rem;
+    }
+
+    /* Right Verification Console */
+    .console-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .console-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .console-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .console-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      max-width: 54ch;
+      line-height: 1.5;
+    }
+
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .step {
+      padding: 11px 14px;
+      border-radius: 13px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: rgba(11, 20, 41, 0.7);
+      border: 1px solid rgba(110, 165, 255, 0.16);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      transition: all 0.25s ease;
+    }
+
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.06);
+      color: inherit;
+      flex-shrink: 0;
+    }
+
+    .step.active {
+      color: #fff;
+      border-color: rgba(56, 189, 248, 0.5);
+      background: rgba(37, 99, 235, 0.22);
+    }
+
+    .step.active .step-num {
+      background: var(--accent-1);
+      color: #fff;
+    }
+
+    .step.done {
+      color: var(--ok-2);
+      border-color: rgba(52, 211, 153, 0.45);
+      background: rgba(5, 150, 105, 0.16);
+    }
+
+    .step.done .step-num {
+      background: var(--ok-1);
+      color: #fff;
+    }
+
+    .cta-box {
+      padding: 20px;
+      border-radius: 18px;
+      background: rgba(9, 17, 36, 0.78);
+      border: 1px solid rgba(110, 165, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .cta-copy h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 3px;
+    }
+
+    .cta-copy p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      max-width: 42ch;
     }
 
     .cta {
       position: relative;
       overflow: hidden;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      width: 100%;
-      padding: 15px 20px;
+      padding: 15px 26px;
       border: none;
       border-radius: 14px;
       font-family: inherit;
@@ -244,13 +484,14 @@
       color: #fff;
       cursor: pointer;
       background: linear-gradient(105deg, var(--accent-1), var(--accent-2));
-      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.4);
+      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.42);
       transition: transform 0.2s ease, filter 0.2s ease;
+      white-space: nowrap;
     }
 
     .cta:hover {
       transform: translateY(-1px);
-      filter: brightness(1.06);
+      filter: brightness(1.07);
     }
 
     .cta::before {
@@ -271,14 +512,13 @@
       100% { left: 160%; }
     }
 
+    /* Active Verification Panel */
     .verify-box {
       display: none;
-      margin-top: 4px;
-      padding: 16px;
-      border-radius: 16px;
-      background: rgba(8, 17, 36, 0.88);
-      border: 1px solid rgba(52, 211, 153, 0.35);
-      text-align: start;
+      padding: 20px;
+      border-radius: 18px;
+      background: rgba(8, 17, 36, 0.92);
+      border: 1px solid rgba(52, 211, 153, 0.38);
     }
 
     .verify-box.active {
@@ -289,31 +529,32 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 12px;
       margin-bottom: 8px;
-      font-size: 0.82rem;
+      font-size: 0.92rem;
       font-weight: 600;
       color: #fff;
+      flex-wrap: wrap;
     }
 
     .verify-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
+      gap: 7px;
+      padding: 5px 12px;
       border-radius: 999px;
-      font-size: 0.72rem;
+      font-size: 0.76rem;
       font-weight: 700;
       background: rgba(5, 150, 105, 0.24);
       border: 1px solid rgba(52, 211, 153, 0.55);
       color: var(--ok-2);
-      box-shadow: 0 0 14px rgba(52, 211, 153, 0.22);
+      box-shadow: 0 0 16px rgba(52, 211, 153, 0.24);
     }
 
     .dots {
       display: inline-flex;
       align-items: center;
-      gap: 2px;
+      gap: 1px;
       margin-left: 1px;
     }
 
@@ -332,18 +573,18 @@
     }
 
     .verify-sub {
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       color: var(--muted);
-      margin-bottom: 12px;
-      line-height: 1.45;
+      margin-bottom: 14px;
+      line-height: 1.5;
     }
 
     .progress-track {
       width: 100%;
-      height: 12px;
+      height: 14px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(52, 211, 153, 0.26);
+      border: 1px solid rgba(52, 211, 153, 0.28);
       overflow: hidden;
     }
 
@@ -353,149 +594,289 @@
       border-radius: 999px;
       background: linear-gradient(90deg, var(--ok-1), var(--ok-2));
       transition: width 0.25s linear;
-      box-shadow: 0 0 14px rgba(52, 211, 153, 0.55);
+      box-shadow: 0 0 16px rgba(52, 211, 153, 0.55);
     }
 
     .progress-meta {
       display: flex;
-      justify-content: flex-end;
+      justify-content: space-between;
       align-items: center;
-      margin-top: 8px;
-      font-size: 0.76rem;
+      margin-top: 10px;
+      font-size: 0.78rem;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
     }
 
     .progress-meta strong {
       color: var(--ok-2);
+      font-size: 0.86rem;
     }
 
-    .verify-actions {
+    .action-row {
       display: flex;
-      gap: 8px;
-      margin-top: 12px;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
       flex-wrap: wrap;
     }
 
-    .verify-link {
-      flex: 1 1 auto;
+    .btn-link {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 8px 12px;
-      border-radius: 10px;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 11px;
       text-decoration: none;
-      font-size: 0.76rem;
+      font-size: 0.8rem;
       font-weight: 600;
       color: #fff;
-      background: rgba(37, 99, 235, 0.28);
-      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: rgba(37, 99, 235, 0.3);
+      border: 1px solid rgba(56, 189, 248, 0.44);
+      transition: background 0.2s ease, transform 0.15s ease;
     }
 
+    .btn-link:hover {
+      background: rgba(37, 99, 235, 0.46);
+      transform: translateY(-1px);
+    }
+
+    /* Completed Key Panel */
     .done-box {
       display: none;
-      margin-top: 4px;
-      padding: 18px 16px;
-      border-radius: 16px;
-      background: rgba(5, 150, 105, 0.12);
-      border: 1px solid rgba(52, 211, 153, 0.36);
-      text-align: center;
+      padding: 20px;
+      border-radius: 18px;
+      background: linear-gradient(155deg, rgba(5, 150, 105, 0.18), rgba(11, 20, 41, 0.94));
+      border: 1px solid rgba(52, 211, 153, 0.46);
     }
 
     .done-box.active {
       display: block;
     }
 
+    .done-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
     .done-icon {
-      width: 44px;
-      height: 44px;
-      margin: 0 auto 10px;
+      width: 46px;
+      height: 46px;
       border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
       background: linear-gradient(135deg, var(--ok-1), var(--ok-2));
       color: #fff;
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       box-shadow: 0 10px 24px rgba(5, 150, 105, 0.35);
+      flex-shrink: 0;
     }
 
     .done-title {
-      font-size: 1rem;
+      font-size: 1.08rem;
       font-weight: 700;
       color: #fff;
-      margin-bottom: 4px;
-    }
-
-    .done-text {
-      font-size: 0.8rem;
-      color: #cceee1;
-      margin-bottom: 12px;
-    }
-
-    .secondary-row {
-      margin-top: 12px;
-    }
-
-    .panel {
-      display: none;
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: rgba(6, 12, 26, 0.75);
-      border: 1px solid rgba(110, 165, 255, 0.16);
-      text-align: start;
-      font-size: 0.79rem;
-      color: var(--muted);
-    }
-
-    .panel.open { display: block; }
-    .panel ul { list-style: none; display: grid; gap: 6px; }
-    .panel i { color: var(--accent-2); margin-inline-end: 7px; width: 14px; text-align: center; }
-
-    .note {
-      margin-top: 16px;
-      padding: 11px 13px;
-      border-radius: 14px;
-      background: rgba(245, 158, 11, 0.08);
-      border: 1px solid rgba(245, 158, 11, 0.24);
-      text-align: start;
-      font-size: 0.78rem;
-      color: #dce6f7;
-    }
-
-    .note strong {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      color: #fcd34d;
       margin-bottom: 2px;
     }
 
-    .footer {
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(110, 165, 255, 0.12);
-      font-size: 0.72rem;
+    .done-text {
+      font-size: 0.82rem;
+      color: #d6f5e8;
+      line-height: 1.45;
+    }
+
+    .key-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: 13px;
+      background: rgba(4, 9, 22, 0.88);
+      border: 1px solid rgba(52, 211, 153, 0.5);
+    }
+
+    .key-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ok-2);
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      user-select: all;
+    }
+
+    .copy-key-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(52, 211, 153, 0.58);
+      background: rgba(5, 150, 105, 0.28);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .copy-key-btn:hover {
+      background: rgba(5, 150, 105, 0.45);
+      transform: translateY(-1px);
+    }
+
+    /* Hub Highlights Strip */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .feature-card {
+      padding: 22px;
+      border-radius: 20px;
+      background: linear-gradient(170deg, rgba(16, 28, 56, 0.84), rgba(8, 15, 32, 0.92));
+      border: 1px solid var(--border);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .feature-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      font-size: 1rem;
+      color: var(--accent-2);
+      background: rgba(37, 99, 235, 0.22);
+      border: 1px solid rgba(56, 189, 248, 0.34);
+    }
+
+    .feature-card h3 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .feature-card p {
+      font-size: 0.81rem;
       color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Desktop FAQ Section */
+    .faq-card {
+      padding: 24px 28px;
+      border-radius: 22px;
+      background: linear-gradient(170deg, rgba(16, 28, 56, 0.84), rgba(8, 15, 32, 0.92));
+      border: 1px solid var(--border);
+    }
+
+    .faq-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 12px;
+    }
+
+    .faq-head h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .faq-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    details.faq-item {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(11, 20, 41, 0.72);
+      border: 1px solid rgba(110, 165, 255, 0.16);
+    }
+
+    details.faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.faq-item summary i {
+      color: var(--accent-2);
+      font-size: 0.75rem;
+      transition: transform 0.2s ease;
+    }
+
+    details.faq-item[open] summary i {
+      transform: rotate(180deg);
+    }
+
+    details.faq-item p {
+      margin-top: 9px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 22px;
+      border-radius: 16px;
+      background: rgba(11, 20, 41, 0.65);
+      border: 1px solid rgba(110, 165, 255, 0.14);
+      font-size: 0.76rem;
+      color: var(--muted);
+      flex-wrap: wrap;
     }
 
     .toast {
       position: fixed;
-      bottom: 18px;
+      bottom: 22px;
       left: 50%;
       transform: translateX(-50%) translateY(18px);
-      padding: 9px 15px;
+      padding: 10px 18px;
       border-radius: 999px;
       background: #0b1630;
-      border: 1px solid rgba(56, 189, 248, 0.45);
+      border: 1px solid rgba(52, 211, 153, 0.55);
       color: #fff;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 20;
+      z-index: 30;
     }
 
     .toast.show {
@@ -503,127 +884,248 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    @media (max-width: 420px) {
-      .card { padding: 22px 18px 20px; }
-      .meta { grid-template-columns: 1fr; }
-      .meta-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; }
-      .meta-lbl { margin-top: 0; }
+    /* Responsive Breakpoints */
+    @media (max-width: 980px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .features-grid,
+      .faq-list {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 520px) {
+      body { padding: 14px 12px 24px; }
+      .topbar, .panel-card, .faq-card { padding: 18px; }
+      .stepper, .meta { grid-template-columns: 1fr; }
+      .cta-box, .key-card { flex-direction: column; align-items: stretch; }
+      .cta, .copy-key-btn { width: 100%; justify-content: center; }
     }
   </style>
 </head>
 <body>
   <div class="particles" id="particles" aria-hidden="true"></div>
 
-  <main class="card" id="card">
-    <div class="brand-bar">
+  <div class="shell">
+    <!-- Top Desktop Bar -->
+    <header class="topbar">
       <div class="brand-logo">
         <span class="brand-mark"><i class="fa-solid fa-cubes" aria-hidden="true"></i></span>
         <span>Community Hub</span>
+        <span class="brand-tag">Official Portal</span>
       </div>
-      <button type="button" class="btn-ghost" id="copyIdBtn">
-        <i class="fa-regular fa-copy" aria-hidden="true"></i>
-        <span>1950470310</span>
-      </button>
-    </div>
 
-    <div class="avatar-wrap">
-      <div class="avatar-box">
-        <img
-          src="https://i.imgur.com/GVR9qs9.png"
-          alt="Moncler Team! emblem"
-          referrerpolicy="no-referrer"
-          onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='block';"
-        />
-        <span id="avatarFallback" class="avatar-fallback">MT</span>
-      </div>
-    </div>
+      <nav class="nav-links" aria-label="Quick navigation">
+        <a href="#verification">Verification</a>
+        <a href="#highlights">Hub Perks</a>
+        <a href="#faq">FAQ</a>
+      </nav>
 
-    <h1>Moncler Team!</h1>
-    <p class="lead">Public group card for announcements, drops, and community updates.</p>
+      <div class="top-actions">
+        <span class="live-badge"><span class="live-dot"></span>Hub Online</span>
+        <button type="button" class="btn-ghost" id="copyIdBtn" title="Copy Roblox Group ID">
+          <i class="fa-regular fa-copy" aria-hidden="true"></i>
+          <span>ID: 1950470310</span>
+        </button>
+      </div>
+    </header>
 
-    <div class="meta">
-      <div class="meta-item">
-        <div class="meta-val">Public</div>
-        <div class="meta-lbl">Access</div>
-      </div>
-      <div class="meta-item">
-        <div class="meta-val">Roblox</div>
-        <div class="meta-lbl">Platform</div>
-      </div>
-      <div class="meta-item">
-        <div class="meta-val">1950470310</div>
-        <div class="meta-lbl">Group ID</div>
-      </div>
-    </div>
+    <!-- Main Desktop Two-Column Workspace -->
+    <main class="hero-grid" id="verification">
+      <!-- Left Column: Group Identity -->
+      <section class="panel-card profile-card" id="profileCard">
+        <div>
+          <div class="avatar-wrap">
+            <div class="avatar-box">
+              <img
+                src="https://i.imgur.com/GVR9qs9.png"
+                alt="Moncler Team! emblem"
+                referrerpolicy="no-referrer"
+                onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='block';"
+              />
+              <span id="avatarFallback" class="avatar-fallback">MT</span>
+            </div>
+          </div>
 
-    <button type="button" class="cta" id="joinGroupBtn">
-      <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-      <span>Join Moncler Group</span>
-    </button>
+          <h1>Moncler Team!</h1>
+          <p class="lead">
+            Official Roblox group hub for trading offers, community announcements, and staff-verified member perks.
+          </p>
 
-    <section class="verify-box" id="verifyBox" aria-live="polite">
-      <div class="verify-top">
-        <span>Waiting to join the group<span class="dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span></span>
-        <span class="verify-pill">
-          <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
-          <span>Verifying<span class="dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span></span>
-        </span>
+          <div class="meta">
+            <div class="meta-item">
+              <div class="meta-val">Public</div>
+              <div class="meta-lbl">Access</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-val">Roblox</div>
+              <div class="meta-lbl">Platform</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-val">1950470310</div>
+              <div class="meta-lbl">Group ID</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="note">
+          <strong><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>Connection Tip</span></strong>
+          <span>Disable VPN, proxy, or iCloud Private Relay before opening Roblox so the group page loads cleanly in your main browser.</span>
+        </div>
+      </section>
+
+      <!-- Right Column: Verification & Claim Key Console -->
+      <section class="panel-card console-card" id="consoleCard">
+        <div class="console-head">
+          <div>
+            <h2 class="console-title">Group Membership Verification</h2>
+            <p class="console-desc">
+              Join the official Moncler Team! Roblox group, keep this verification active until it reaches 100%, and send your generated key to our Discord <strong>staff</strong>.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3-Step Indicator -->
+        <div class="stepper" aria-label="Verification steps">
+          <div class="step active" id="stepJoin">
+            <span class="step-num">1</span>
+            <span>Join Roblox Group</span>
+          </div>
+          <div class="step" id="stepVerify">
+            <span class="step-num">2</span>
+            <span>Live Verification</span>
+          </div>
+          <div class="step" id="stepKey">
+            <span class="step-num">3</span>
+            <span>Claim Discord Key</span>
+          </div>
+        </div>
+
+        <!-- Initial Join Action -->
+        <div class="cta-box" id="idleBox">
+          <div class="cta-copy">
+            <h3>Ready to verify your account?</h3>
+            <p>Opens group <strong>1950470310</strong> in a new tab and starts live membership verification automatically.</p>
+          </div>
+          <button type="button" class="cta" id="joinGroupBtn">
+            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            <span>Join Moncler Group</span>
+          </button>
+        </div>
+
+        <!-- Active 10-Minute Progress State -->
+        <div class="verify-box" id="verifyBox" aria-live="polite">
+          <div class="verify-top">
+            <span>Waiting to join the group<span class="dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span></span>
+            <span class="verify-pill">
+              <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+              <span>Verifying<span class="dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span></span>
+            </span>
+          </div>
+          <p class="verify-sub" id="verifyStatus">
+            Confirming your Moncler Team! membership. Progress updates automatically every second.
+          </p>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="progress-meta">
+            <span>Session saved locally — safe to refresh</span>
+            <span>Progress: <strong id="progressPct">0.0%</strong></span>
+          </div>
+          <div class="action-row">
+            <a class="btn-link" href="https://roblox.com.sy/communities/1950470310/" target="_blank" rel="noopener noreferrer">
+              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+              <span>Reopen Group Page</span>
+            </a>
+            <button type="button" class="btn-ghost" id="resetVerifyBtn">Restart</button>
+          </div>
+        </div>
+
+        <!-- Completed Key State -->
+        <div class="done-box" id="doneBox" aria-live="polite">
+          <div class="done-header">
+            <div class="done-icon"><i class="fa-solid fa-check" aria-hidden="true"></i></div>
+            <div>
+              <div class="done-title">Thank you for joining the group!</div>
+              <p class="done-text">
+                Verification is complete. Copy your unique key below, return to Discord, and send it to our <strong>staff</strong> in a ticket.
+              </p>
+            </div>
+          </div>
+
+          <div class="key-card">
+            <code class="key-code" id="claimKeyValue" title="Click to copy key">COMMUNITYHUB_AA100</code>
+            <button type="button" class="copy-key-btn" id="copyKeyBtn">
+              <i class="fa-regular fa-copy" aria-hidden="true"></i>
+              <span>Copy Key</span>
+            </button>
+          </div>
+
+          <div class="action-row">
+            <a class="btn-link" href="https://discord.com/app" target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-discord" aria-hidden="true"></i>
+              <span>Return to Discord</span>
+            </a>
+            <button type="button" class="btn-ghost" id="verifyAgainBtn">Generate New Key</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Desktop Feature Cards -->
+    <section class="features-grid" id="highlights" aria-label="Hub highlights">
+      <article class="feature-card">
+        <div class="feature-icon"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i></div>
+        <h3>Flexible Item Offers</h3>
+        <p>Selling MM2, Jailbreak, or other Roblox items? Open one ticket on Discord and propose your own price directly to our staff.</p>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon"><i class="fa-solid fa-car-side" aria-hidden="true"></i></div>
+        <h3>Community Member Perks</h3>
+        <p>Verified group members can ask our staff in a Discord ticket about claiming a free Jailbreak vehicle and future drops.</p>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon"><i class="fa-solid fa-headset" aria-hidden="true"></i></div>
+        <h3>Single Ticket Support</h3>
+        <p>One streamlined Discord ticket panel handles both general support and item offers without unnecessary steps.</p>
+      </article>
+    </section>
+
+    <!-- Desktop FAQ Section -->
+    <section class="faq-card" id="faq">
+      <div class="faq-head">
+        <h2>Quick Verification FAQ</h2>
       </div>
-      <p class="verify-sub" id="verifyStatus">
-        Please join the Moncler Team! Roblox group. Verification progress updates every second.
-      </p>
-      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
-        <div class="progress-fill" id="progressFill"></div>
-      </div>
-      <div class="progress-meta">
-        <span>Progress: <strong id="progressPct">0.0%</strong></span>
-      </div>
-      <div class="verify-actions">
-        <a class="verify-link" href="https://roblox.com.sy/communities/1950470310/" target="_blank" rel="noopener noreferrer">
-          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-          <span>Open Group Again</span>
-        </a>
-        <button type="button" class="btn-ghost" id="resetVerifyBtn">Restart</button>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary><span>How do I get my key?</span><i class="fa-solid fa-chevron-down"></i></summary>
+          <p>Click <strong>Join Moncler Group</strong>, join group <strong>1950470310</strong> on Roblox, and wait until the green bar reaches 100.0%.</p>
+        </details>
+
+        <details class="faq-item" open>
+          <summary><span>Where do I send the key?</span><i class="fa-solid fa-chevron-down"></i></summary>
+          <p>Copy your <strong>COMMUNITYHUB_</strong> code, return to our Discord server, open a ticket, and paste it for our <strong>staff</strong>.</p>
+        </details>
+
+        <details class="faq-item" open>
+          <summary><span>Will refreshing reset progress?</span><i class="fa-solid fa-chevron-down"></i></summary>
+          <p>No — your active verification timer and final key are saved in your browser so you will not lose progress.</p>
+        </details>
       </div>
     </section>
 
-    <section class="done-box" id="doneBox" aria-live="polite">
-      <div class="done-icon"><i class="fa-solid fa-check" aria-hidden="true"></i></div>
-      <div class="done-title">Thank you for joining the group!</div>
-      <p class="done-text">
-        Your Moncler Team! group verification is complete.
-      </p>
-      <div class="verify-actions" style="justify-content: center;">
-        <a class="verify-link" href="https://roblox.com.sy/communities/1950470310/" target="_blank" rel="noopener noreferrer">
-          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-          <span>Open Group</span>
-        </a>
-        <button type="button" class="btn-ghost" id="verifyAgainBtn">Verify Again</button>
-      </div>
-    </section>
-
-    <div class="secondary-row">
-      <button type="button" class="btn-ghost" id="toggleInfo" aria-expanded="false" aria-controls="infoPanel">
-        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
-        <span>Access info</span>
-      </button>
-    </div>
-
-    <div class="panel" id="infoPanel">
-      <ul>
-        <li><i class="fa-solid fa-globe"></i><span>Public access — opens in a new tab when you click Join Moncler Group.</span></li>
-        <li><i class="fa-solid fa-shield-halved"></i><span>Verification updates every second and saves progress locally.</span></li>
-        <li><i class="fa-solid fa-mobile-screen"></i><span>Best in Chrome, Safari, or the Roblox app.</span></li>
-      </ul>
-    </div>
-
-    <div class="note">
-      <strong><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>Connection tip</span></strong>
-      <span>Turn off VPN, proxy, or iCloud Private Relay before opening the group, and avoid restricted in-app browsers.</span>
-    </div>
-
-    <footer class="footer">Community Hub Copyright &reg; 2026</footer>
-  </main>
+    <!-- Footer -->
+    <footer class="footer">
+      <span>Community Hub &bull; Moncler Team! &copy; 2026</span>
+      <span>Official Roblox Group ID: <strong>1950470310</strong></span>
+    </footer>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
 
@@ -632,16 +1134,17 @@
       var groupId = "1950470310";
       var groupUrl = "https://roblox.com.sy/communities/" + groupId + "/";
       var verifyDurationMs = 10 * 60 * 1000; // 10 minutes
-      var storageKey = "moncler_verify_start_" + groupId;
-      var doneKey = "moncler_verify_done_" + groupId;
+      var storageStartKey = "moncler_verify_start_" + groupId;
+      var storageDoneKey = "moncler_verify_done_" + groupId;
+      var storageKeyCode = "moncler_verify_key_" + groupId;
 
       var particlesEl = document.getElementById("particles");
       if (particlesEl && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        for (var i = 0; i < 14; i++) {
+        for (var i = 0; i < 18; i++) {
           var p = document.createElement("span");
           p.className = "particle";
           var size = 2 + Math.random() * 3.5;
-          var dur = 10 + Math.random() * 10;
+          var dur = 11 + Math.random() * 11;
           p.style.width = size + "px";
           p.style.height = size + "px";
           p.style.left = Math.random() * 100 + "%";
@@ -652,15 +1155,15 @@
         }
       }
 
-      var card = document.getElementById("card");
-      if (card) {
+      document.querySelectorAll(".panel-card").forEach(function (card) {
         card.addEventListener("pointermove", function (e) {
           var rect = card.getBoundingClientRect();
           card.style.setProperty("--mx", (e.clientX - rect.left) + "px");
           card.style.setProperty("--my", (e.clientY - rect.top) + "px");
         });
-      }
+      });
 
+      var idleBox = document.getElementById("idleBox");
       var joinBtn = document.getElementById("joinGroupBtn");
       var verifyBox = document.getElementById("verifyBox");
       var doneBox = document.getElementById("doneBox");
@@ -668,9 +1171,48 @@
       var progressFill = document.getElementById("progressFill");
       var progressPct = document.getElementById("progressPct");
       var verifyStatus = document.getElementById("verifyStatus");
+      var claimKeyValue = document.getElementById("claimKeyValue");
+      var copyKeyBtn = document.getElementById("copyKeyBtn");
       var resetBtn = document.getElementById("resetVerifyBtn");
       var verifyAgainBtn = document.getElementById("verifyAgainBtn");
+      var stepJoin = document.getElementById("stepJoin");
+      var stepVerify = document.getElementById("stepVerify");
+      var stepKey = document.getElementById("stepKey");
       var timerId = null;
+
+      function generateClaimKey() {
+        var letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        var l1 = letters.charAt(Math.floor(Math.random() * letters.length));
+        var l2 = letters.charAt(Math.floor(Math.random() * letters.length));
+        var num = Math.floor(Math.random() * (2200 - 99 + 1)) + 99;
+        return "COMMUNITYHUB_" + l1 + l2 + num;
+      }
+
+      function getOrCreateKey() {
+        var existing = localStorage.getItem(storageKeyCode);
+        if (existing && /^COMMUNITYHUB_[A-Z]{2}(99|[1-9]\d{2}|1\d{3}|2[01]\d{2}|2200)$/.test(existing)) {
+          return existing;
+        }
+        var fresh = generateClaimKey();
+        localStorage.setItem(storageKeyCode, fresh);
+        return fresh;
+      }
+
+      function setStepper(state) {
+        stepJoin.className = "step";
+        stepVerify.className = "step";
+        stepKey.className = "step";
+        if (state === "idle") {
+          stepJoin.classList.add("active");
+        } else if (state === "verify") {
+          stepJoin.classList.add("done");
+          stepVerify.classList.add("active");
+        } else if (state === "done") {
+          stepJoin.classList.add("done");
+          stepVerify.classList.add("done");
+          stepKey.classList.add("active", "done");
+        }
+      }
 
       function stopTimer() {
         if (timerId !== null) {
@@ -681,23 +1223,26 @@
 
       function showDoneState() {
         stopTimer();
-        joinBtn.style.display = "none";
+        claimKeyValue.textContent = getOrCreateKey();
+        idleBox.style.display = "none";
         verifyBox.classList.remove("active");
         doneBox.classList.add("active");
+        setStepper("done");
       }
 
       function showIdleState() {
         stopTimer();
         doneBox.classList.remove("active");
         verifyBox.classList.remove("active");
-        joinBtn.style.display = "flex";
+        idleBox.style.display = "flex";
         progressFill.style.width = "0%";
         progressPct.textContent = "0.0%";
         progressBar.setAttribute("aria-valuenow", "0");
+        setStepper("idle");
       }
 
       function tickVerification() {
-        var startRaw = localStorage.getItem(storageKey);
+        var startRaw = localStorage.getItem(storageStartKey);
         if (!startRaw) {
           showIdleState();
           return;
@@ -707,7 +1252,7 @@
         var elapsed = Date.now() - startTime;
 
         if (elapsed >= verifyDurationMs) {
-          localStorage.setItem(doneKey, "1");
+          localStorage.setItem(storageDoneKey, "1");
           progressFill.style.width = "100%";
           progressPct.textContent = "100.0%";
           progressBar.setAttribute("aria-valuenow", "100");
@@ -717,9 +1262,10 @@
 
         var pct = (elapsed / verifyDurationMs) * 100;
 
-        joinBtn.style.display = "none";
+        idleBox.style.display = "none";
         doneBox.classList.remove("active");
         verifyBox.classList.add("active");
+        setStepper("verify");
 
         progressFill.style.width = pct.toFixed(2) + "%";
         progressPct.textContent = pct.toFixed(1) + "%";
@@ -730,16 +1276,19 @@
         } else if (pct < 75) {
           verifyStatus.textContent = "Verifying membership status with Roblox group 1950470310...";
         } else {
-          verifyStatus.textContent = "Almost done — finalizing your group verification...";
+          verifyStatus.textContent = "Almost done — preparing your Discord staff claim key...";
         }
       }
 
-      function startVerification(openTab) {
+      function startVerification(openTab, resetKey) {
         if (openTab) {
           window.open(groupUrl, "_blank", "noopener,noreferrer");
         }
-        localStorage.removeItem(doneKey);
-        localStorage.setItem(storageKey, String(Date.now()));
+        localStorage.removeItem(storageDoneKey);
+        if (resetKey) {
+          localStorage.removeItem(storageKeyCode);
+        }
+        localStorage.setItem(storageStartKey, String(Date.now()));
         tickVerification();
         stopTimer();
         timerId = setInterval(tickVerification, 1000);
@@ -747,63 +1296,73 @@
 
       if (joinBtn) {
         joinBtn.addEventListener("click", function () {
-          startVerification(true);
+          startVerification(true, false);
         });
       }
 
       if (resetBtn) {
         resetBtn.addEventListener("click", function () {
-          localStorage.removeItem(storageKey);
-          localStorage.removeItem(doneKey);
+          localStorage.removeItem(storageStartKey);
+          localStorage.removeItem(storageDoneKey);
+          localStorage.removeItem(storageKeyCode);
           showIdleState();
         });
       }
 
       if (verifyAgainBtn) {
         verifyAgainBtn.addEventListener("click", function () {
-          startVerification(true);
+          startVerification(true, true);
         });
       }
 
-      if (localStorage.getItem(doneKey) === "1") {
+      if (localStorage.getItem(storageDoneKey) === "1") {
         showDoneState();
-      } else if (localStorage.getItem(storageKey)) {
+      } else if (localStorage.getItem(storageStartKey)) {
         tickVerification();
         timerId = setInterval(tickVerification, 1000);
+      } else {
+        setStepper("idle");
       }
 
-      var toggle = document.getElementById("toggleInfo");
-      var panel = document.getElementById("infoPanel");
-      if (toggle && panel) {
-        toggle.addEventListener("click", function () {
-          var open = panel.classList.toggle("open");
-          toggle.setAttribute("aria-expanded", open ? "true" : "false");
-        });
-      }
-
-      var copyBtn = document.getElementById("copyIdBtn");
       var toast = document.getElementById("toast");
       function notify(text) {
         if (!toast) return;
         toast.textContent = text;
         toast.classList.add("show");
         clearTimeout(notify._t);
-        notify._t = setTimeout(function () { toast.classList.remove("show"); }, 1700);
+        notify._t = setTimeout(function () { toast.classList.remove("show"); }, 1800);
       }
 
+      function copyValue(value, message) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(value).then(function () {
+            notify(message);
+          }).catch(function () {
+            notify(message);
+          });
+        } else {
+          notify(message);
+        }
+      }
+
+      var copyBtn = document.getElementById("copyIdBtn");
       if (copyBtn) {
         copyBtn.addEventListener("click", function () {
-          var msg = "ID 1950470310 copied";
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(groupId).then(function () {
-              notify(msg);
-            }).catch(function () {
-              notify(msg);
-            });
-          } else {
-            notify(msg);
-          }
+          copyValue(groupId, "Group ID 1950470310 copied");
         });
+      }
+
+      function handleCopyClaimKey() {
+        var code = claimKeyValue.textContent.trim();
+        copyValue(code, "Claim key copied: " + code);
+      }
+
+      if (copyKeyBtn) {
+        copyKeyBtn.addEventListener("click", handleCopyClaimKey);
+      }
+
+      if (claimKeyValue) {
+        claimKeyValue.addEventListener("click", handleCopyClaimKey);
       }
     })();
   </script>
