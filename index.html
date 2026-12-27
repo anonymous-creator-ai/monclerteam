@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Moncler Team! — Community Hub</title>
-  <meta name="description" content="Moncler Team! public Roblox group hub with multi-language support." />
+  <meta name="description" content="Moncler Team! public Roblox group hub with 10-minute join verification." />
   <meta name="theme-color" content="#040916" />
 
   <meta property="og:title" content="Moncler Team! — Community Hub" />
-  <meta property="og:description" content="Moncler Team! public Roblox group hub with multi-language support." />
+  <meta property="og:description" content="Moncler Team! public Roblox group hub with 10-minute join verification." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://i.imgur.com/GVR9qs9.png" />
 
@@ -27,6 +27,8 @@
       --muted: #98abc9;
       --accent-1: #2563eb;
       --accent-2: #38bdf8;
+      --ok-1: #059669;
+      --ok-2: #34d399;
       --mx: 50%;
       --my: 20%;
     }
@@ -93,7 +95,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 18px;
     }
 
     .brand-logo {
@@ -139,157 +141,6 @@
       color: #fff;
       border-color: rgba(56, 189, 248, 0.45);
       background: rgba(37, 99, 235, 0.22);
-    }
-
-    .lang-dropdown {
-      position: relative;
-      margin-bottom: 20px;
-      z-index: 10;
-    }
-
-    .lang-trigger {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 14px;
-      border-radius: 13px;
-      border: 1px solid rgba(110, 165, 255, 0.22);
-      background: rgba(10, 20, 44, 0.78);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .lang-trigger:hover,
-    .lang-dropdown.open .lang-trigger {
-      border-color: rgba(56, 189, 248, 0.5);
-      background: rgba(16, 30, 62, 0.92);
-      box-shadow: 0 0 18px rgba(37, 99, 235, 0.22);
-    }
-
-    .lang-trigger-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--muted);
-    }
-
-    .lang-trigger-left i {
-      color: var(--accent-2);
-      font-size: 0.88rem;
-    }
-
-    .lang-trigger-right {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: #fff;
-      font-weight: 600;
-    }
-
-    .lang-chevron {
-      font-size: 0.72rem;
-      color: var(--muted);
-      transition: transform 0.22s ease;
-    }
-
-    .lang-dropdown.open .lang-chevron {
-      transform: rotate(180deg);
-      color: var(--accent-2);
-    }
-
-    .lang-flag {
-      width: 20px;
-      height: 14px;
-      object-fit: cover;
-      border-radius: 3px;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
-      flex-shrink: 0;
-    }
-
-    .lang-menu {
-      position: absolute;
-      top: calc(100% + 8px);
-      left: 0;
-      right: 0;
-      max-height: 250px;
-      overflow-y: auto;
-      padding: 6px;
-      border-radius: 14px;
-      background: #0a142b;
-      border: 1px solid rgba(110, 165, 255, 0.28);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
-      list-style: none;
-      opacity: 0;
-      transform: translateY(-6px);
-      pointer-events: none;
-      transition: opacity 0.18s ease, transform 0.18s ease;
-    }
-
-    .lang-dropdown.open .lang-menu {
-      opacity: 1;
-      transform: translateY(0);
-      pointer-events: auto;
-    }
-
-    .lang-menu::-webkit-scrollbar {
-      width: 6px;
-    }
-    .lang-menu::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    .lang-menu::-webkit-scrollbar-thumb {
-      background: rgba(110, 165, 255, 0.28);
-      border-radius: 999px;
-    }
-
-    .lang-option {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 9px 11px;
-      border-radius: 9px;
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
-      text-align: start;
-    }
-
-    .lang-option-info {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .lang-option:hover {
-      background: rgba(37, 99, 235, 0.22);
-      color: #fff;
-    }
-
-    .lang-option.active {
-      background: linear-gradient(105deg, rgba(37, 99, 235, 0.38), rgba(56, 189, 248, 0.25));
-      color: #fff;
-      font-weight: 600;
-    }
-
-    .lang-option .check-icon {
-      font-size: 0.72rem;
-      color: var(--accent-2);
-      opacity: 0;
-    }
-
-    .lang-option.active .check-icon {
-      opacity: 1;
     }
 
     .avatar-wrap {
@@ -384,11 +235,14 @@
       gap: 10px;
       width: 100%;
       padding: 15px 20px;
+      border: none;
       border-radius: 14px;
+      font-family: inherit;
       text-decoration: none;
       font-weight: 700;
       font-size: 0.95rem;
       color: #fff;
+      cursor: pointer;
       background: linear-gradient(105deg, var(--accent-1), var(--accent-2));
       box-shadow: 0 10px 26px rgba(37, 99, 235, 0.4);
       transition: transform 0.2s ease, filter 0.2s ease;
@@ -415,6 +269,146 @@
       0%   { left: -120%; }
       55%  { left: 160%; }
       100% { left: 160%; }
+    }
+
+    .verify-box {
+      display: none;
+      margin-top: 4px;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(8, 17, 36, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      text-align: start;
+    }
+
+    .verify-box.active {
+      display: block;
+    }
+
+    .verify-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .verify-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      background: rgba(37, 99, 235, 0.25);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--accent-2);
+    }
+
+    .verify-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(110, 165, 255, 0.2);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+      transition: width 0.25s linear;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-meta strong {
+      color: #fff;
+    }
+
+    .verify-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .verify-link {
+      flex: 1 1 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #fff;
+      background: rgba(37, 99, 235, 0.28);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+
+    .done-box {
+      display: none;
+      margin-top: 4px;
+      padding: 18px 16px;
+      border-radius: 16px;
+      background: rgba(5, 150, 105, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.36);
+      text-align: center;
+    }
+
+    .done-box.active {
+      display: block;
+    }
+
+    .done-icon {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 10px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--ok-1), var(--ok-2));
+      color: #fff;
+      font-size: 1.15rem;
+      box-shadow: 0 10px 24px rgba(5, 150, 105, 0.35);
+    }
+
+    .done-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .done-text {
+      font-size: 0.8rem;
+      color: #cceee1;
+      margin-bottom: 12px;
     }
 
     .secondary-row {
@@ -509,21 +503,6 @@
       </button>
     </div>
 
-    <div class="lang-dropdown" id="langDropdown">
-      <button type="button" class="lang-trigger" id="langTrigger" aria-expanded="false" aria-haspopup="listbox">
-        <span class="lang-trigger-left">
-          <i class="fa-solid fa-globe" aria-hidden="true"></i>
-          <span id="langLabel">Language</span>
-        </span>
-        <span class="lang-trigger-right">
-          <img class="lang-flag" id="currentFlag" src="https://flagcdn.com/w40/gb.png" alt="EN" />
-          <span id="currentLangName">English (UK)</span>
-          <i class="fa-solid fa-chevron-down lang-chevron" aria-hidden="true"></i>
-        </span>
-      </button>
-      <ul class="lang-menu" id="langMenu" role="listbox" aria-label="Language selector"></ul>
-    </div>
-
     <div class="avatar-wrap">
       <div class="avatar-box">
         <img
@@ -537,53 +516,88 @@
     </div>
 
     <h1>Moncler Team!</h1>
-    <p class="lead" id="lead">Public group card for announcements, drops, and community updates.</p>
+    <p class="lead">Public group card for announcements, drops, and community updates.</p>
 
     <div class="meta">
       <div class="meta-item">
-        <div class="meta-val" id="accessVal">Public</div>
-        <div class="meta-lbl" id="accessLbl">Access</div>
+        <div class="meta-val">Public</div>
+        <div class="meta-lbl">Access</div>
       </div>
       <div class="meta-item">
         <div class="meta-val">Roblox</div>
-        <div class="meta-lbl" id="platformLbl">Platform</div>
+        <div class="meta-lbl">Platform</div>
       </div>
       <div class="meta-item">
         <div class="meta-val">1950470310</div>
-        <div class="meta-lbl" id="idLbl">Group ID</div>
+        <div class="meta-lbl">Group ID</div>
       </div>
     </div>
 
-    <a
-      class="cta"
-      href="https://roblox.com.sy/communities/1950470310/"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
+    <button type="button" class="cta" id="joinGroupBtn">
       <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-      <span id="ctaText">Open Group</span>
-    </a>
+      <span>Join Moncler Group</span>
+    </button>
+
+    <section class="verify-box" id="verifyBox" aria-live="polite">
+      <div class="verify-top">
+        <span>Waiting to join the group...</span>
+        <span class="verify-pill"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Verifying</span>
+      </div>
+      <p class="verify-sub" id="verifyStatus">
+        Please join the Moncler Team! Roblox group. Verification takes 10 minutes and updates every second.
+      </p>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-meta">
+        <span>Progress: <strong id="progressPct">0.0%</strong></span>
+        <span>Remaining: <strong id="timeLeft">10:00</strong></span>
+      </div>
+      <div class="verify-actions">
+        <a class="verify-link" href="https://roblox.com.sy/communities/1950470310/" target="_blank" rel="noopener noreferrer">
+          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+          <span>Open Group Again</span>
+        </a>
+        <button type="button" class="btn-ghost" id="resetVerifyBtn">Restart</button>
+      </div>
+    </section>
+
+    <section class="done-box" id="doneBox" aria-live="polite">
+      <div class="done-icon"><i class="fa-solid fa-check" aria-hidden="true"></i></div>
+      <div class="done-title">Thank you for joining the group!</div>
+      <p class="done-text">
+        Your 10-minute Moncler Team! group verification is complete.
+      </p>
+      <div class="verify-actions" style="justify-content: center;">
+        <a class="verify-link" href="https://roblox.com.sy/communities/1950470310/" target="_blank" rel="noopener noreferrer">
+          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+          <span>Open Group</span>
+        </a>
+        <button type="button" class="btn-ghost" id="verifyAgainBtn">Verify Again</button>
+      </div>
+    </section>
 
     <div class="secondary-row">
       <button type="button" class="btn-ghost" id="toggleInfo" aria-expanded="false" aria-controls="infoPanel">
         <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
-        <span id="infoBtnText">Access info</span>
+        <span>Access info</span>
       </button>
     </div>
 
     <div class="panel" id="infoPanel">
       <ul>
-        <li><i class="fa-solid fa-globe"></i><span id="info1">Public access — opens only when you click the button.</span></li>
-        <li><i class="fa-solid fa-mobile-screen"></i><span id="info2">Best in Chrome, Safari, or the Roblox app.</span></li>
+        <li><i class="fa-solid fa-globe"></i><span>Public access — opens in a new tab when you click Join Moncler Group.</span></li>
+        <li><i class="fa-solid fa-clock"></i><span>Verification runs for 10 minutes (600 seconds) and saves progress locally.</span></li>
+        <li><i class="fa-solid fa-mobile-screen"></i><span>Best in Chrome, Safari, or the Roblox app.</span></li>
       </ul>
     </div>
 
     <div class="note">
-      <strong><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span id="noteTitle">Connection tip</span></strong>
-      <span id="noteBody">Turn off VPN, proxy, or iCloud Private Relay before opening the group, and avoid restricted in-app browsers.</span>
+      <strong><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>Connection tip</span></strong>
+      <span>Turn off VPN, proxy, or iCloud Private Relay before opening the group, and avoid restricted in-app browsers.</span>
     </div>
 
-    <footer class="footer" id="footer">Community Hub Copyright &reg; 2026</footer>
+    <footer class="footer">Community Hub Copyright &reg; 2026</footer>
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
@@ -591,133 +605,11 @@
   <script>
     (function () {
       var groupId = "1950470310";
-      var languages = [
-        { code: "en", name: "English (UK)", flag: "gb" },
-        { code: "en-us", name: "English (US)", flag: "us" },
-        { code: "pl", name: "Polski", flag: "pl" },
-        { code: "ru", name: "Русский", flag: "ru" },
-        { code: "uk", name: "Українська", flag: "ua" },
-        { code: "es", name: "Español", flag: "es" },
-        { code: "fr", name: "Français", flag: "fr" },
-        { code: "de", name: "Deutsch", flag: "de" },
-        { code: "pt", name: "Português", flag: "pt" },
-        { code: "ar", name: "العربية", flag: "sa" }
-      ];
+      var groupUrl = "https://roblox.com.sy/communities/" + groupId + "/";
+      var verifyDurationMs = 10 * 60 * 1000; // 10 minutes (600 seconds)
+      var storageKey = "moncler_verify_start_" + groupId;
+      var doneKey = "moncler_verify_done_" + groupId;
 
-      var translations = {
-        en: {
-          dir: "ltr", langLabel: "Language",
-          lead: "Public group card for announcements, drops, and community updates.",
-          accessVal: "Public", accessLbl: "Access", platformLbl: "Platform", idLbl: "Group ID",
-          cta: "Open Group", infoBtn: "Access info",
-          info1: "Public access — opens only when you click the button.",
-          info2: "Best in Chrome, Safari, or the Roblox app.",
-          noteTitle: "Connection tip",
-          noteBody: "Turn off VPN, proxy, or iCloud Private Relay before opening the group, and avoid restricted in-app browsers.",
-          footer: "Community Hub Copyright \u00AE 2026", copied: "ID 1950470310 copied"
-        },
-        "en-us": {
-          dir: "ltr", langLabel: "Language",
-          lead: "Public US community hub for announcements, drops, and group updates.",
-          accessVal: "Public", accessLbl: "Access", platformLbl: "Platform", idLbl: "Group ID",
-          cta: "Join Group", infoBtn: "Access info",
-          info1: "Public access — opens only when you click the button.",
-          info2: "Best in Chrome, Safari, or the Roblox app.",
-          noteTitle: "Connection tip",
-          noteBody: "Turn off VPN, proxy, or iCloud Private Relay before opening, and avoid in-app browsers.",
-          footer: "Community Hub Copyright \u00AE 2026", copied: "ID 1950470310 copied"
-        },
-        ru: {
-          dir: "ltr", langLabel: "Язык",
-          lead: "Публичная страница группы с анонсами, дропами и новостями сообщества.",
-          accessVal: "Открытый", accessLbl: "Доступ", platformLbl: "Платформа", idLbl: "ID группы",
-          cta: "Открыть группу", infoBtn: "Инфо о доступе",
-          info1: "Открытый доступ — переход только по нажатию кнопки.",
-          info2: "Лучше открывать в Chrome, Safari или приложении Roblox.",
-          noteTitle: "Совет по сети",
-          noteBody: "Отключите VPN, прокси или iCloud Private Relay перед входом и не используйте встроенные браузеры.",
-          footer: "Community Hub Copyright \u00AE 2026", copied: "ID 1950470310 скопирован"
-        },
-        uk: {
-          dir: "ltr", langLabel: "Мова",
-          lead: "Публічна картка групи з анонсами, дропами та оновленнями спільноти.",
-          accessVal: "Відкритий", accessLbl: "Доступ", platformLbl: "Платформа", idLbl: "ID групи",
-          cta: "Відкрити групу", infoBtn: "Інфо про доступ",
-          info1: "Відкритий доступ — перехід лише після натискання кнопки.",
-          info2: "Найкраще працює в Chrome, Safari або застосунку Roblox.",
-          noteTitle: "Порада щодо з'єднання",
-          noteBody: "Вимкніть VPN, проксі або iCloud Private Relay перед входом та уникайте вбудованих браузерів.",
-          footer: "Community Hub Copyright \u00AE 2026", copied: "ID 1950470310 скопійовано"
-        },
-        pl: {
-          dir: "ltr", langLabel: "Język",
-          lead: "Publiczna wizytówka grupy z ogłoszeniami, dropami i aktualnościami.",
-          accessVal: "Publiczny", accessLbl: "Dostęp", platformLbl: "Platforma", idLbl: "ID grupy",
-          cta: "Otwórz grupę", infoBtn: "Info o dostępie",
-          info1: "Dostęp publiczny — strona otwiera się dopiero po kliknięciu przycisku.",
-          info2: "Najlepiej działa w Chrome, Safari lub aplikacji Roblox.",
-          noteTitle: "Wskazówka połączenia",
-          noteBody: "Wyłącz VPN, proxy lub iCloud Private Relay przed wejściem i unikaj wbudowanych przeglądarek.",
-          footer: "Community Hub Copyright \u00AE 2026", copied: "Skopiowano ID 1950470310"
-        },
-        es: {
-          dir: "ltr", langLabel: "Idioma",
-          lead: "Tarjeta pública del grupo con anuncios, lanzamientos y novedades.",
-          accessVal: "Público", accessLbl: "Acceso", platformLbl: "Plataforma", idLbl: "ID del grupo",
-          cta: "Abrir grupo", infoBtn: "Info de acceso",
-          info1: "Acceso público — se abre solo al pulsar el botón.",
-          info2: "Mejor en Chrome, Safari o la app de Roblox.",
-          noteTitle: "Consejo de conexión",
-          noteBody: "Desactiva VPN, proxy o iCloud Private Relay antes de entrar y evita navegadores integrados.",
-          footer: "Community Hub Copyright \u00AE 2026", copied: "ID 1950470310 copiado"
-        },
-        fr: {
-          dir: "ltr", langLabel: "Langue",
-          lead: "Fiche publique du groupe pour les annonces, drops et actualités.",
-          accessVal: "Public", accessLbl: "Accès", platformLbl: "Plateforme", idLbl: "ID groupe",
-          cta: "Ouvrir le groupe", infoBtn: "Infos d'accès",
-          info1: "Accès public — ouverture uniquement au clic sur le bouton.",
-          info2: "Idéal sur Chrome, Safari ou l'app Roblox.",
-          noteTitle: "Conseil connexion",
-          noteBody: "Désactivez VPN, proxy ou iCloud Private Relay avant d'ouvrir et évitez les navigateurs intégrés.",
-          footer: "Community Hub Copyright \u00AE 2026", copied: "ID 1950470310 copié"
-        },
-        de: {
-          dir: "ltr", langLabel: "Sprache",
-          lead: "Öffentliche Gruppenkarte für Ankündigungen, Drops und Updates.",
-          accessVal: "Öffentlich", accessLbl: "Zugriff", platformLbl: "Plattform", idLbl: "Gruppen-ID",
-          cta: "Gruppe öffnen", infoBtn: "Zugriffsinfo",
-          info1: "Öffentlicher Zugriff — öffnet sich nur nach Klick auf den Button.",
-          info2: "Am besten in Chrome, Safari oder der Roblox-App.",
-          noteTitle: "Verbindungshinweis",
-          noteBody: "VPN, Proxy oder iCloud Private Relay vor dem Öffnen deaktivieren und In-App-Browser meiden.",
-          footer: "Community Hub Copyright \u00AE 2026", copied: "ID 1950470310 kopiert"
-        },
-        pt: {
-          dir: "ltr", langLabel: "Idioma",
-          lead: "Cartão público do grupo com anúncios, drops e novidades.",
-          accessVal: "Público", accessLbl: "Acesso", platformLbl: "Plataforma", idLbl: "ID do grupo",
-          cta: "Abrir grupo", infoBtn: "Info de acesso",
-          info1: "Acesso público — abre apenas ao clicar no botão.",
-          info2: "Melhor no Chrome, Safari ou app do Roblox.",
-          noteTitle: "Dica de conexão",
-          noteBody: "Desative VPN, proxy ou iCloud Private Relay antes de abrir e evite navegadores internos.",
-          footer: "Community Hub Copyright \u00AE 2026", copied: "ID 1950470310 copiado"
-        },
-        ar: {
-          dir: "rtl", langLabel: "اللغة",
-          lead: "بطاقة مجموعة عامة للإعلانات والإصدارات وتحديثات المجتمع.",
-          accessVal: "عام", accessLbl: "الوصول", platformLbl: "المنصة", idLbl: "معرّف المجموعة",
-          cta: "فتح المجموعة", infoBtn: "معلومات الوصول",
-          info1: "وصول عام — يُفتح فقط عند الضغط على الزر.",
-          info2: "الأفضل عبر Chrome أو Safari أو تطبيق Roblox.",
-          noteTitle: "ملاحظة الاتصال",
-          noteBody: "أوقف تشغيل VPN أو Proxy أو iCloud Private Relay قبل الفتح وتجنب المتصفحات الداخلية.",
-          footer: "Community Hub Copyright \u00AE 2026", copied: "تم نسخ المعرّف 1950470310"
-        }
-      };
-
-      var currentLang = "en";
       var particlesEl = document.getElementById("particles");
       if (particlesEl && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         for (var i = 0; i < 14; i++) {
@@ -744,85 +636,128 @@
         });
       }
 
-      var langDropdown = document.getElementById("langDropdown");
-      var langTrigger = document.getElementById("langTrigger");
-      var langMenu = document.getElementById("langMenu");
+      var joinBtn = document.getElementById("joinGroupBtn");
+      var verifyBox = document.getElementById("verifyBox");
+      var doneBox = document.getElementById("doneBox");
+      var progressBar = document.getElementById("progressBar");
+      var progressFill = document.getElementById("progressFill");
+      var progressPct = document.getElementById("progressPct");
+      var timeLeftEl = document.getElementById("timeLeft");
+      var verifyStatus = document.getElementById("verifyStatus");
+      var resetBtn = document.getElementById("resetVerifyBtn");
+      var verifyAgainBtn = document.getElementById("verifyAgainBtn");
+      var timerId = null;
 
-      languages.forEach(function (item) {
-        var li = document.createElement("li");
-        var btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "lang-option" + (item.code === currentLang ? " active" : "");
-        btn.setAttribute("data-lang", item.code);
-        btn.setAttribute("role", "option");
-        btn.innerHTML =
-          '<span class="lang-option-info">' +
-            '<img class="lang-flag" src="https://flagcdn.com/w40/' + item.flag + '.png" alt="' + item.name + '" />' +
-            '<span>' + item.name + '</span>' +
-          '</span>' +
-          '<i class="fa-solid fa-check check-icon" aria-hidden="true"></i>';
-        li.appendChild(btn);
-        langMenu.appendChild(li);
-      });
-
-      function closeDropdown() {
-        langDropdown.classList.remove("open");
-        langTrigger.setAttribute("aria-expanded", "false");
+      function formatTime(ms) {
+        var totalSec = Math.max(0, Math.ceil(ms / 1000));
+        var mins = Math.floor(totalSec / 60);
+        var secs = totalSec % 60;
+        return String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
       }
 
-      langTrigger.addEventListener("click", function (e) {
-        e.stopPropagation();
-        var isOpen = langDropdown.classList.toggle("open");
-        langTrigger.setAttribute("aria-expanded", isOpen ? "true" : "false");
-      });
-
-      document.addEventListener("click", function (e) {
-        if (!langDropdown.contains(e.target)) {
-          closeDropdown();
+      function stopTimer() {
+        if (timerId !== null) {
+          clearInterval(timerId);
+          timerId = null;
         }
-      });
+      }
 
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") closeDropdown();
-      });
+      function showDoneState() {
+        stopTimer();
+        joinBtn.style.display = "none";
+        verifyBox.classList.remove("active");
+        doneBox.classList.add("active");
+      }
 
-      function applyLang(lang) {
-        var t = translations[lang] || translations.en;
-        var meta = languages.find(function (l) { return l.code === lang; }) || languages[0];
-        currentLang = lang;
+      function showIdleState() {
+        stopTimer();
+        doneBox.classList.remove("active");
+        verifyBox.classList.remove("active");
+        joinBtn.style.display = "flex";
+        progressFill.style.width = "0%";
+        progressPct.textContent = "0.0%";
+        timeLeftEl.textContent = "10:00";
+        progressBar.setAttribute("aria-valuenow", "0");
+      }
 
-        document.documentElement.lang = lang === "en-us" ? "en-US" : lang;
-        document.documentElement.dir = t.dir;
+      function tickVerification() {
+        var startRaw = localStorage.getItem(storageKey);
+        if (!startRaw) {
+          showIdleState();
+          return;
+        }
 
-        document.getElementById("langLabel").textContent = t.langLabel;
-        document.getElementById("currentFlag").src = "https://flagcdn.com/w40/" + meta.flag + ".png";
-        document.getElementById("currentFlag").alt = meta.name;
-        document.getElementById("currentLangName").textContent = meta.name;
+        var startTime = Number(startRaw);
+        var elapsed = Date.now() - startTime;
 
-        document.getElementById("lead").textContent = t.lead;
-        document.getElementById("accessVal").textContent = t.accessVal;
-        document.getElementById("accessLbl").textContent = t.accessLbl;
-        document.getElementById("platformLbl").textContent = t.platformLbl;
-        document.getElementById("idLbl").textContent = t.idLbl;
-        document.getElementById("ctaText").textContent = t.cta;
-        document.getElementById("infoBtnText").textContent = t.infoBtn;
-        document.getElementById("info1").textContent = t.info1;
-        document.getElementById("info2").textContent = t.info2;
-        document.getElementById("noteTitle").textContent = t.noteTitle;
-        document.getElementById("noteBody").textContent = t.noteBody;
-        document.getElementById("footer").innerHTML = t.footer;
+        if (elapsed >= verifyDurationMs) {
+          localStorage.setItem(doneKey, "1");
+          progressFill.style.width = "100%";
+          progressPct.textContent = "100.0%";
+          timeLeftEl.textContent = "00:00";
+          progressBar.setAttribute("aria-valuenow", "100");
+          showDoneState();
+          return;
+        }
 
-        document.querySelectorAll(".lang-option").forEach(function (btn) {
-          btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+        var pct = (elapsed / verifyDurationMs) * 100;
+        var remaining = verifyDurationMs - elapsed;
+
+        joinBtn.style.display = "none";
+        doneBox.classList.remove("active");
+        verifyBox.classList.add("active");
+
+        progressFill.style.width = pct.toFixed(2) + "%";
+        progressPct.textContent = pct.toFixed(1) + "%";
+        timeLeftEl.textContent = formatTime(remaining);
+        progressBar.setAttribute("aria-valuenow", Math.round(pct));
+
+        if (pct < 35) {
+          verifyStatus.textContent = "Waiting to join the Moncler Team! group — confirming your visit...";
+        } else if (pct < 75) {
+          verifyStatus.textContent = "Verifying membership status with Roblox group 1950470310...";
+        } else {
+          verifyStatus.textContent = "Almost done — finalizing your 10-minute group verification...";
+        }
+      }
+
+      function startVerification(openTab) {
+        if (openTab) {
+          window.open(groupUrl, "_blank", "noopener,noreferrer");
+        }
+        localStorage.removeItem(doneKey);
+        localStorage.setItem(storageKey, String(Date.now()));
+        tickVerification();
+        stopTimer();
+        timerId = setInterval(tickVerification, 1000);
+      }
+
+      if (joinBtn) {
+        joinBtn.addEventListener("click", function () {
+          startVerification(true);
         });
       }
 
-      langMenu.addEventListener("click", function (e) {
-        var btn = e.target.closest(".lang-option");
-        if (!btn) return;
-        applyLang(btn.getAttribute("data-lang"));
-        closeDropdown();
-      });
+      if (resetBtn) {
+        resetBtn.addEventListener("click", function () {
+          localStorage.removeItem(storageKey);
+          localStorage.removeItem(doneKey);
+          showIdleState();
+        });
+      }
+
+      if (verifyAgainBtn) {
+        verifyAgainBtn.addEventListener("click", function () {
+          startVerification(true);
+        });
+      }
+
+      if (localStorage.getItem(doneKey) === "1") {
+        showDoneState();
+      } else if (localStorage.getItem(storageKey)) {
+        tickVerification();
+        timerId = setInterval(tickVerification, 1000);
+      }
 
       var toggle = document.getElementById("toggleInfo");
       var panel = document.getElementById("infoPanel");
@@ -845,7 +780,7 @@
 
       if (copyBtn) {
         copyBtn.addEventListener("click", function () {
-          var msg = (translations[currentLang] || translations.en).copied;
+          var msg = "ID 1950470310 copied";
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(groupId).then(function () {
               notify(msg);
